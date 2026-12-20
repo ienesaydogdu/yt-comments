@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Standardize internal identifiers and messages under `yt-comments`.
+- Split content scripts, styles, test fixtures, and test helpers into focused files.
+- Enforce 200-line files and 15-line functions with an AST-based syntax/structure check.
+
 - Prepare the repository for public development with the MIT license, contributor
   documentation, issue/PR templates, and a GitHub Actions test workflow.
 

@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px Arial; background: #fff; color: #111; }
+header { height: 64px; padding: 14px; display: flex; gap: 12px; align-items: center; background: #eee; }
+button { padding: 5px 10px; }
+#metrics { font-size: 12px; }
+ytd-watch-flexy { display: block; }
+#columns { display: flex; gap: 20px; padding: 16px 20px; }
+#primary { width: 70%; min-width: 0; }
+#secondary { width: 30%; min-width: 0; }
+#player { aspect-ratio: 16/9; background: #15251c; color: white; border-radius: 14px; }
+#player-container-outer, #player-container-inner, #player-container, ytd-player, #container, #movie_player {
+  display: block;
+  height: 100%;
+}
+#movie_player { display: grid; place-items: center; font-size: 32px; }
+ytd-watch-metadata { display: block; margin: 10px 0; }
+#description { background: #eee; padding: 12px; border-radius: 8px; margin-top: 8px; line-height: 1.5; }
+ytd-comments { display: block; }
+article { padding: 18px 0; border-bottom: 1px solid #ddd; }
+#related, ytd-item-section-renderer { display: block; }
+yt-lockup-view-model { display: block; margin: 12px 0; }
+.yt-lockup-view-model { display: flex; gap: 12px; }
+.yt-lockup-view-model__content-image {
+  height: 110px;
+  width: 190px;
+  flex: none;
+  border-radius: 8px;
+  background: #81ac94;
+  display: grid;
+  place-items: center;
+}

@@ -56,7 +56,9 @@ npm.cmd run check
 npm.cmd test
 ```
 
-`jsdom` yalnızca otomatik DOM testlerinde kullanılır. 24 test; öğe kimliğinin ve olay dinleyicilerinin korunmasını, geri yükleme sırasını, tercihleri, video / sayfa geçişlerini, geç yüklenen yorumları, yeniden oluşturulan YouTube öğelerini, ekran modlarını, tekerlek yönü/birimlerini, şerit uçlarını, Ctrl ile yakınlaştırmayı, popup tercih kaydını, filtrelerin taşınıp geri konmasını, iç içe öneri kapsayıcılarını, oynatıcıya ayrılan yüksekliği ve hata durumlarını kontrol eder.
+`jsdom` yalnızca otomatik DOM testlerinde kullanılır. Testler; öğe kimliğinin ve olay dinleyicilerinin korunmasını, geri yükleme sırasını, tercihleri, video / sayfa geçişlerini, geç yüklenen yorumları, yeniden oluşturulan YouTube öğelerini, ekran modlarını, tekerlek yönü/birimlerini, şerit uçlarını, Ctrl ile yakınlaştırmayı, popup tercih kaydını, filtrelerin taşınıp geri konmasını, iç içe öneri kapsayıcılarını, oynatıcıya ayrılan yüksekliği ve hata durumlarını kontrol eder.
+
+`npm run check`, JavaScript sözdizimiyle birlikte dosyaların en fazla 200, fonksiyonların en fazla 15 fiziksel satır olmasını denetler. Modüller `extension/content/`, stiller `extension/styles/`, ortak test yardımcıları `tests/helpers/` içindedir. Bağımlılık değişikliğinden sonra kilit dosyasını `npm run format:lock` ile biçimlendir.
 
 DOM testleri tek başına video oynatmasını, tarayıcı yerleşimini veya yorumların devamını yükleme davranışını doğrulamaz. 0.2.1 ayrıca gerçek Chrome/YouTube oturumunda kontrol edildi: ana video görüntülendi ve oynadı; tam pencere genişliğinde ve DevTools açıkken görünür kaldı; öneri başlığı/filtreleri aynı satırda göründü; fare tekerleği öneri şeridini yatay kaydırırken video, başlık ve yorum paneli yerinde kaldı. Bu gözlemler test edilen hesap ve videoya aittir. YouTube farklı hesaplara farklı DOM yapıları sunabilir; bulunamayan veya tek sütunlu yapılarda eklenti düzeni değiştirmez.
 

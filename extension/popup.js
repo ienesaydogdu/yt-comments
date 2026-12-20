@@ -11,6 +11,13 @@ function updateLayoutHint() {
     : "Öneriler açıklamanın altında dikey listelenir; ana sayfa aşağı kayar.";
 }
 
+function describeStatus(response) {
+  if (response.active) return "Hazır. Yorumları sağdaki panelde okuyabilirsin.";
+  return response.watchPage
+    ? "Normal izleme moduna geç ve pencereyi genişlet. Yorumlar yüklenince panel açılır."
+    : "Bir YouTube videosu aç; panel otomatik yerleşsin.";
+}
+
 async function refreshStatus() {
   if (!toggle.checked) {
     status.textContent = "Kapalı. YouTube kendi düzenini kullanıyor.";
@@ -18,52 +25,64 @@ async function refreshStatus() {
   }
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    const response = await chrome.tabs.sendMessage(tab.id, { type: "YAN_YANA_STATUS" });
-    status.textContent = response.active
-      ? "Hazır. Yorumları sağdaki panelde okuyabilirsin."
-      : response.watchPage
-        ? "Normal izleme moduna geç ve pencereyi genişlet. Yorumlar yüklenince panel açılır."
-        : "Bir YouTube videosu aç; panel otomatik yerleşsin.";
+    const response = await chrome.tabs.sendMessage(tab.id, { type: "yt-comments:status" });
+    status.textContent = describeStatus(response);
   } catch {
     status.textContent = "YouTube’da bir video aç. Sekme önceden açıksa sayfayı bir kez yenile.";
   }
 }
 
-toggle.addEventListener("change", async () => {
-  toggle.disabled = true;
+async function saveSetting(control, values, onSuccess, onFailure) {
+  control.disabled = true;
   try {
-    await chrome.storage.local.set({ enabled: toggle.checked });
-    // Content scripts update asynchronously after storage.onChanged.
-    window.setTimeout(refreshStatus, 250);
+    await chrome.storage.local.set(values);
+    onSuccess();
   } catch {
-    toggle.checked = !toggle.checked;
-    status.textContent = "Ayar kaydedilemedi. Tekrar deneyebilirsin.";
+    onFailure();
   } finally {
-    toggle.disabled = false;
+    control.disabled = false;
   }
-});
+}
 
-layout.addEventListener("change", async () => {
-  const previous = layout.dataset.saved || "vertical";
-  layout.disabled = true;
-  try {
-    await chrome.storage.local.set({ recommendationLayout: layout.value });
-    layout.dataset.saved = layout.value;
-    updateLayoutHint();
-  } catch {
-    layout.value = previous;
-    status.textContent = "Görünüm kaydedilemedi. Tekrar deneyebilirsin.";
-  } finally {
-    layout.disabled = false;
-  }
-});
+function toggleSaveFailed() {
+  toggle.checked = !toggle.checked;
+  status.textContent = "Ayar kaydedilemedi. Tekrar deneyebilirsin.";
+}
 
-chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical" }).then((settings) => {
+function toggleChanged() {
+  saveSetting(toggle, { enabled: toggle.checked },
+    () => window.setTimeout(refreshStatus, 250), toggleSaveFailed);
+}
+
+function layoutSaved() {
+  layout.dataset.saved = layout.value;
+  updateLayoutHint();
+}
+
+function layoutSaveFailed() {
+  layout.value = layout.dataset.saved || "vertical";
+  status.textContent = "Görünüm kaydedilemedi. Tekrar deneyebilirsin.";
+}
+
+function layoutChanged() {
+  saveSetting(layout, { recommendationLayout: layout.value }, layoutSaved, layoutSaveFailed);
+}
+
+function loadSettings(settings) {
   toggle.checked = settings.enabled !== false;
   layout.value = settings.recommendationLayout === "horizontal" ? "horizontal" : "vertical";
   layout.dataset.saved = layout.value;
   layout.disabled = false;
-  updateLayoutHint();
   toggle.disabled = false;
+  updateLayoutHint();
   refreshStatus();
-}).catch(() => { status.textContent = "Ayarlar okunamadı. Eklentiyi yeniden açmayı dene."; });
+}
+
+function loadFailed() {
+  status.textContent = "Ayarlar okunamadı. Eklentiyi yeniden açmayı dene.";
+}
+
+toggle.addEventListener("change", toggleChanged);
+layout.addEventListener("change", layoutChanged);
+chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical" })
+  .then(loadSettings).catch(loadFailed);

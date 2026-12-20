@@ -76,12 +76,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for manual browser checks.
 ```text
 extension/   Loadable extension: manifest, content script, styles, popup
 tests/       DOM tests and a local browser fixture
+scripts/     Syntax/size checks and dependency lockfile formatting
 .github/     CI workflow and issue/pull request templates
 docs/        Publishing and release instructions
 ```
 
 DOM tests cover native node preservation, settings, navigation, restoration,
 filter placement, and wheel handling. They do not replace testing on real YouTube.
+`npm run check` also enforces a 200-line file limit and a 15-line function limit.
 Version 0.2.1 was also checked in Chrome for visible video playback, inline filters,
 and horizontal wheel scrolling without moving the main page.
 

@@ -1,0 +1,85 @@
+/* Only the horizontal preference locks the page; all native modes restore it. */
+html[data-yt-comments-page-fixed], html[data-yt-comments-page-fixed] body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #primary-inner {
+  display: block !important;
+  height: var(--yt-comments-workspace-height);
+  min-height: 0;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #primary-inner > #player {
+  position: relative !important;
+  min-height: 160px !important;
+  height: var(--yt-comments-player-height, 360px) !important;
+  max-height: none !important;
+  width: 100% !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #player :is(#player-container-outer, #player-container-inner) {
+  height: var(--yt-comments-player-height, 360px) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  width: 100% !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #player-container-inner { position: relative !important; }
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #player :is(#player-container, ytd-player, ytd-player > #container) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #movie_player {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #movie_player .html5-video-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #player video.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #below {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: 8px;
+  height: auto !important;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #below > :not(#yt-comments-recommendations):not(:has(#yt-comments-recommendations)) {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: clamp(100px, 18vh, 190px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+
+ytd-watch-flexy[data-yt-comments-layout="horizontal"] #below > :has(#yt-comments-recommendations) {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+}

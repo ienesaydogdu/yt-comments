@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>yt-comments layout fixture</title>
+  <link rel="stylesheet" href="/preview.css">
+  __EXTENSION_STYLES__
+</head>
+<body>
+  <header>
+    <b>Layout fixture</b>
+    <button id="horizontal">Yatay şerit</button>
+    <button id="vertical">Dikey liste</button>
+    <output id="metrics"></output>
+  </header>
+  <ytd-watch-flexy><div id="columns">
+    <div id="primary"><div id="primary-inner">
+      <div id="player"><div id="player-container-outer"><div id="player-container-inner">
+        <div id="player-container"><ytd-player><div id="container">
+          <div id="movie_player">Video</div>
+        </div></ytd-player></div>
+      </div></div></div>
+      <div id="below">
+        <ytd-watch-metadata>
+          <h2>Video başlığı</h2>
+          <div>Kanal · Beğen · Paylaş</div>
+          <div id="description">Video açıklaması. Uzun açıklamalar bu alanın içinde kayar.</div>
+        </ytd-watch-metadata>
+        <ytd-item-section-renderer><ytd-comments id="comments"><h2>208 Yorum</h2></ytd-comments></ytd-item-section-renderer>
+      </div>
+    </div></div>
+    <div id="secondary"><div id="secondary-inner">
+      <ytd-watch-next-secondary-results-renderer id="related">
+        <yt-related-chip-cloud-renderer><yt-chip-cloud-renderer>
+          <button>Tümü</button><button>İlgili</button><button>Size özel</button>
+        </yt-chip-cloud-renderer></yt-related-chip-cloud-renderer>
+        <div id="items"><ytd-item-section-renderer><div id="contents"></div></ytd-item-section-renderer></div>
+      </ytd-watch-next-secondary-results-renderer>
+    </div></div>
+  </div></ytd-watch-flexy>
+  <script src="/preview.js"></script>
+  __EXTENSION_SCRIPTS__
+</body>
+</html>
