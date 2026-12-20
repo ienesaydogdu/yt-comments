@@ -29,7 +29,7 @@ Kurulum yöntemi için [Chrome'un resmi açıklaması](https://developer.chrome.
 
 Yorum panelinde fare tekerleğiyle veya kaydırma çubuğuyla gezin. Klavyeyle kaydırmak için yorum paneline odaklan. Yorumların sıralama ve yanıt düğmeleri YouTube'un kendi düğmeleridir.
 
-Tarayıcının eklentiler menüsünden **YouTube Comments** simgesini açarak düzeni kapatıp açabilirsin. Panelin üstündeki **Normal düzene dön** düğmesi de eklentiyi kapatır. Tercih, açık YouTube sekmelerine de uygulanır.
+Tarayıcının eklentiler menüsünden **YouTube Comments** simgesini açarak düzeni kapatıp açabilirsin. Tercih, açık YouTube sekmelerine de uygulanır.
 
 **Önerilen videolar** ayarından iki görünüm arasında geçiş yapabilirsin:
 
@@ -70,7 +70,7 @@ Gerçek tarayıcıda kontrol edilecekler:
 - Birkaç ekran yorum kaydır: sonraki yorumlar yüklensin; sıralama ve yanıtları açma çalışsın.
 - Yorumları kapalı bir video ve uzun yanıt zincirleri içeren bir video aç.
 - Öneriden başka videoya geç, geri / ileri git: yorumlar güncellensin, panel çoğalmasın.
-- Popup ve panel düğmesi ile kapat: yorumlar ve öneriler eski konumlarına dönsün.
+- Popup ile kapat: yorumlar ve öneriler eski konumlarına dönsün.
 - Sinema modu, tam ekran, pencere boyutu, açık / koyu tema ve oynatma listesi ile kontrol et.
 - Yatay şeritte iki yönde kaydır, iki uca ulaş; ana sayfa sabit kalsın. Görünüm seçimini değiştir ve sayfayı yenile; tercih korunsun.
 

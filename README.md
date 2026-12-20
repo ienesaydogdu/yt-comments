@@ -37,7 +37,6 @@ Open **YouTube Comments** in the browser toolbar to change the layout:
 | --- | --- |
 | **Dikey liste** | Recommendations form a vertical list; the main page can scroll. |
 | **Yatay şerit** | Recommendations scroll horizontally with the wheel; the main page stays fixed. |
-| **Normal düzene dön** | Restore YouTube's native layout and disable the extension. |
 
 In horizontal mode, the player fits above the video information and recommendation
 strip. Long video information and comments scroll inside their own areas.

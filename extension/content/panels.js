@@ -3,20 +3,6 @@
 {
   const app = globalThis["yt-comments"];
 
-  function disableLayout() {
-    app.enabled = false;
-    app.schedule();
-    chrome.storage.local.set({ enabled: false }).catch(() => {});
-  }
-
-  function createToolbar() {
-    const toolbar = app.element("div", { class: "yt-comments-toolbar" });
-    const close = app.element("button", { type: "button" }, "Normal düzene dön");
-    close.addEventListener("click", disableLayout);
-    toolbar.append(close);
-    return toolbar;
-  }
-
   function createScroll(comments) {
     const scroll = app.element("div", {
       class: "yt-comments-scroll", tabindex: "0", role: "region",
@@ -39,7 +25,7 @@
       id: "yt-comments-panel", "aria-label": "YouTube Comments yorum paneli"
     });
     const scroll = createScroll(comments);
-    panel.append(createToolbar(), scroll);
+    panel.append(scroll);
     return { panel, scroll, ...createRecommendations(related) };
   };
 }

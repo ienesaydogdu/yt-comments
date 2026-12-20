@@ -3,13 +3,10 @@ ytd-watch-flexy[data-yt-comments] {
   --yt-comments-default-text: #0f0f0f;
   --yt-comments-default-secondary: #606060;
   --yt-comments-default-border: #dedede;
-  --yt-comments-default-chip: #f2f2f2;
   --yt-comments-background: var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background, var(--yt-comments-default-background)));
   --yt-comments-text: var(--yt-sys-color-baseline--text-primary, var(--yt-spec-text-primary, var(--yt-comments-default-text)));
   --yt-comments-secondary: var(--yt-sys-color-baseline--text-secondary, var(--yt-spec-text-secondary, var(--yt-comments-default-secondary)));
   --yt-comments-border: var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, var(--yt-comments-default-border)));
-  --yt-comments-chip: var(--yt-sys-color-baseline--tonal-background, var(--yt-spec-badge-chip-background, var(--yt-comments-default-chip)));
-  --yt-comments-hover: var(--yt-sys-color-baseline--button-chip-background-hover, var(--yt-comments-border));
 }
 
 html[dark] ytd-watch-flexy[data-yt-comments] {
@@ -17,7 +14,6 @@ html[dark] ytd-watch-flexy[data-yt-comments] {
   --yt-comments-default-text: #f1f1f1;
   --yt-comments-default-secondary: #aaa;
   --yt-comments-default-border: rgba(255, 255, 255, 0.2);
-  --yt-comments-default-chip: rgba(255, 255, 255, 0.1);
 }
 
 ytd-watch-flexy[data-yt-comments] #yt-comments-panel {
@@ -37,32 +33,6 @@ ytd-watch-flexy[data-yt-comments] #yt-comments-panel {
   font-family: Roboto, Arial, sans-serif;
 }
 
-#yt-comments-panel .yt-comments-toolbar {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--yt-comments-border);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-#yt-comments-panel .yt-comments-toolbar button {
-  border: 0;
-  border-radius: 16px;
-  padding: 7px 10px;
-  background: var(--yt-comments-chip);
-  color: inherit;
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-#yt-comments-panel .yt-comments-toolbar button:hover { background: var(--yt-comments-hover); }
-#yt-comments-panel .yt-comments-toolbar button:focus-visible,
 #yt-comments-panel .yt-comments-scroll:focus-visible { outline: 2px solid #3ea6ff; outline-offset: -3px; }
 
 #yt-comments-panel .yt-comments-scroll {

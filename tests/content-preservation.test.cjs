@@ -31,15 +31,6 @@ test("respects a stored disabled preference", async (t) => {
   assertMounted(s);
 });
 
-test("the panel button disables and restores the layout", async (t) => {
-  const s = await setup(t);
-  assert.equal(s.q(".yt-comments-toolbar").textContent, "Normal düzene dön");
-  s.q(".yt-comments-toolbar button").click();
-  await s.flush();
-  assert.equal(s.status().enabled, false);
-  assertRestored(s);
-});
-
 function replaceNativeNodes(s) {
   const comments = s.w.document.createElement("ytd-comments");
   comments.id = "comments";
