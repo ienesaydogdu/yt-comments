@@ -34,7 +34,8 @@ ytd-watch-flexy[data-yt-comments-layout="horizontal"] .yt-comments-recommendatio
 ytd-watch-flexy[data-yt-comments-layout="horizontal"] #yt-comments-recommendations > #related {
   --yt-comments-card-width: clamp(180px, 17vw, 250px);
   display: block !important;
-  height: clamp(170px, 21vh, 230px);
+  height: auto !important;
+  min-height: 0 !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   overscroll-behavior: contain;
