@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Comments</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">▤</span><div><h1>YouTube Comments</h1><p>Video açık. Sohbet yanında.</p></div></header>
+  <main>
+    <label class="setting" for="enabled"><span>Yorumları sağa taşı</span><input type="checkbox" id="enabled" role="switch" disabled></label>
+    <p id="status" role="status">Ayarlar yükleniyor…</p>
+    <label class="layout-label" for="recommendation-layout">Önerilen videolar</label>
+    <select id="recommendation-layout" aria-describedby="layout-hint" disabled>
+      <option value="vertical">Dikey liste — sayfayı aşağı kaydır</option>
+      <option value="horizontal">Yatay şerit — sayfa sabit kalsın</option>
+    </select>
+    <p id="layout-hint" class="hint">Öneriler açıklamanın altında dikey listelenir.</p>
+    <div class="layout" aria-hidden="true"><span class="video">▶<small>Video</small></span><span class="comments">Yorumlar<i></i><i></i><i></i></span><span class="related">Önerilen videolar</span></div>
+    <p class="hint">Yorumların üzerinde kaydır; video yerinde kalsın. Geniş ekranda, normal izleme modunda çalışır.</p>
+  </main>
+  <footer>YouTube için küçük bir düzen değişikliği.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

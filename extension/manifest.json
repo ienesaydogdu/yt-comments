@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Comments",
+  "version": "0.2.1",
+  "description": "YouTube yorumlarını videonun sağına, önerilen videoları aşağıya taşır. İzlerken yorumları bağımsız kaydırın.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "YouTube Comments",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }]
+}

@@ -1,0 +1,28 @@
+node_modules/
+.npm-cache/
+artifacts/
+*.zip
+
+# Logs, local settings, and credentials
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc.local
+
+# Local editor and agent state
+.idea/
+.vscode/
+.codex/
+.agents/
+_bonsai_out/
+_bonsai_trash/
+
+# OS files and generated test output
+.DS_Store
+Thumbs.db
+Desktop.ini
+coverage/
+.nyc_output/

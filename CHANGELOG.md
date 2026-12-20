@@ -1,0 +1,25 @@
+# Changelog
+
+## Unreleased
+
+- Prepare the repository for public development with the MIT license, contributor
+  documentation, issue/PR templates, and a GitHub Actions test workflow.
+
+## 0.2.1
+
+- Fix the missing main video in horizontal mode by explicitly sizing its containers.
+- Place the recommendation heading and native filters on the same row.
+- Remove vertical clipping around nested recommendation containers.
+
+## 0.2.0
+
+- Add a saved choice between vertical recommendations and a horizontal strip.
+- Convert wheel input over recommendations to horizontal scrolling.
+- Keep the page stationary in horizontal mode while comments scroll independently.
+- Remove the “İzle & oku” label.
+
+## 0.1.0
+
+- Move native comments to the right sidebar and recommendations below the video.
+- Add a persistent toggle and restore native positions for unsupported viewing modes.
+- Rename the extension to YouTube Comments.
