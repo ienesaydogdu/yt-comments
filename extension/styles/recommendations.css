@@ -32,7 +32,7 @@ ytd-watch-flexy[data-yt-comments-layout="horizontal"] .yt-comments-recommendatio
 }
 
 ytd-watch-flexy[data-yt-comments-layout="horizontal"] #yt-comments-recommendations > #related {
-  --yt-comments-card-width: clamp(180px, 17vw, 250px);
+  --yt-comments-card-width: 250px;
   display: block !important;
   height: auto !important;
   min-height: 0 !important;

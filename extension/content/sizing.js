@@ -21,8 +21,18 @@
     watch.style.setProperty("--yt-comments-player-height", `${Math.floor(playerHeight)}px`);
   }
 
+  function updateCardWidth() {
+    if (app.recommendationLayout !== "horizontal") return;
+    const related = app.placement.related.node;
+    const width = related.clientWidth || related.getBoundingClientRect().width;
+    if (!width) return;
+    const cardWidth = Math.max(1, Math.floor((width - 3 * 12) / 4));
+    related.style.setProperty("--yt-comments-card-width", `${cardWidth}px`);
+  }
+
   app.updateHeight = function updateHeight() {
     if (!app.placement) return;
+    updateCardWidth();
     updatePanelHeight();
     const { watch } = app.placement;
     const primary = watch.querySelector("#primary-inner");

@@ -36,6 +36,7 @@
 
   app.restoreRelatedAttributes = function restoreRelatedAttributes() {
     const { related, relatedAttributes } = app.placement;
+    related.node.style.removeProperty("--yt-comments-card-width");
     for (const [name, value] of Object.entries(relatedAttributes)) {
       if (value === null) related.node.removeAttribute(name);
       else related.node.setAttribute(name, value);

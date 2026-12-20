@@ -33,4 +33,19 @@ test("cleans sizing overrides when disabling the extension", async (t) => {
   await s.setEnabled(false);
   assert.equal(style.getPropertyValue("--yt-comments-player-height"), "");
   assert.equal(style.getPropertyValue("--yt-comments-workspace-height"), "");
+  assert.equal(s.related.style.getPropertyValue("--yt-comments-card-width"), "");
 });
+
+for (const width of [650, 1100, 1350, 1840]) {
+  test(`fits four complete cards in a ${width}px recommendation panel`, async (t) => {
+    const s = await setup(t, { recommendationLayout: "horizontal" });
+    Object.defineProperty(s.related, "clientWidth", { value: width });
+    await resize(s, 1080);
+    const cardWidth = Number.parseFloat(s.related.style.getPropertyValue("--yt-comments-card-width"));
+    assert.ok(cardWidth * 4 + 36 <= width);
+    assert.ok((cardWidth + 1) * 4 + 36 > width);
+    if (width === 1350) assert.ok(cardWidth > 250);
+    await s.setLayout("vertical");
+    assert.equal(s.related.style.getPropertyValue("--yt-comments-card-width"), "");
+  });
+}

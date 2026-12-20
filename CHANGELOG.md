@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fit four larger recommendation cards to the available panel width, including at 1920×1080.
+- Replace stale filter rows when YouTube regenerates them, preventing duplicate filters.
 - Size the horizontal recommendation strip to its content instead of reserving empty vertical space.
 - Standardize internal identifiers and messages under `yt-comments`.
 - Split content scripts, styles, test fixtures, and test helpers into focused files.

@@ -47,3 +47,31 @@ test("waits for late filters and restores a nested recommendation host", async (
   assert.equal(filters.parentNode, s.related);
   assert.equal(s.comments.parentNode.id, "comments-host");
 });
+
+async function refreshNativeFilters(t) {
+  const s = await setup(t, { html: withFilters(), recommendationLayout: "horizontal" });
+  const previous = s.q("yt-related-chip-cloud-renderer");
+  const filters = s.w.document.createElement("yt-related-chip-cloud-renderer");
+  filters.innerHTML = "<yt-chip-cloud-renderer><button>Canlı</button></yt-chip-cloud-renderer>";
+  s.related.prepend(filters);
+  await s.flush();
+  return { s, previous, filters };
+}
+
+test("replaces stale header filters when YouTube renders a fresh filter row", async (t) => {
+  const { s, previous, filters } = await refreshNativeFilters(t);
+  assert.equal(previous.isConnected, false);
+  assert.equal(filters.parentNode, s.q(".yt-comments-recommendations-header"));
+  assert.equal(s.related.querySelector("yt-related-chip-cloud-renderer"), null);
+  assert.equal(s.w.document.querySelectorAll("yt-chip-cloud-renderer").length, 1);
+});
+
+for (const exit of ["vertical", "disabled"]) {
+  test(`restores the latest filter row on ${exit}`, async (t) => {
+    const { s, filters } = await refreshNativeFilters(t);
+    if (exit === "vertical") await s.setLayout("vertical");
+    else await s.setEnabled(false);
+    assert.equal(filters.parentNode, s.related);
+    assert.equal(s.w.document.querySelectorAll("yt-chip-cloud-renderer").length, 1);
+  });
+}
