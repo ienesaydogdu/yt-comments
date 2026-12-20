@@ -52,4 +52,5 @@ for (let index = 1; index <= 35; index++) addComment(index);
 for (const mode of ["horizontal", "vertical"]) {
   document.querySelector(`#${mode}`).onclick = () => writeSettings({ recommendationLayout: mode });
 }
+document.querySelector("#theme").onclick = () => document.documentElement.toggleAttribute("dark");
 setInterval(updateMetrics, 200);

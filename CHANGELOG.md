@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Follow YouTube's current theme colors, with legacy tokens and light/dark fallbacks for the comments panel.
+- Keep native comment buttons styled by YouTube and limit extension button styles to its toolbar.
 - Fit four larger recommendation cards to the available panel width, including at 1920×1080.
 - Replace stale filter rows when YouTube regenerates them, preventing duplicate filters.
 - Size the horizontal recommendation strip to its content instead of reserving empty vertical space.
