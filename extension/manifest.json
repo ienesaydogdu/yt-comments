@@ -12,10 +12,11 @@
     "matches": ["https://www.youtube.com/*"],
     "js": [
       "content/state.js", "content/dom.js", "content/filters.js", "content/rail.js",
-      "content/panels.js", "content/sizing.js", "content/layout.js",
+      "content/panels.js", "content/left-list.js", "content/left-panel.js", "content/left-events.js",
+      "content/sizing.js", "content/layout.js",
       "content/controller.js", "content/events.js", "content.js"
     ],
-    "css": ["content.css", "styles/player.css", "styles/recommendations.css"],
+    "css": ["content.css", "styles/player.css", "styles/recommendations.css", "styles/left-panel.css"],
     "run_at": "document_idle"
   }]
 }

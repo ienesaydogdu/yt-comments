@@ -28,6 +28,7 @@
     watch.setAttribute("data-yt-comments-layout", app.recommendationLayout);
     if (app.recommendationLayout === "horizontal") enableHorizontal(wasHorizontal);
     else enableVertical();
+    app.updateLeftDrawer();
   };
 
   function createPlacement(watch, comments, related) {
@@ -60,6 +61,7 @@
 
   app.restore = function restore() {
     if (!app.placement) return;
+    app.destroyLeftDrawer();
     app.clearRail();
     app.restoreFilters();
     app.restoreRelatedAttributes();

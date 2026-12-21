@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an opt-in left recommendation drawer with a one-second edge hover, independent scrolling, and keyboard access, without resizing the player.
+
 - Remove the comments panel's restore button and toolbar, leaving more room for comments.
 - Follow YouTube's current theme colors, with legacy tokens and light/dark fallbacks for the comments panel.
 - Keep native comment buttons styled by YouTube.

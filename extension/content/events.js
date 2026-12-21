@@ -18,6 +18,7 @@
   function updateSettings(changes, area) {
     if (area !== "local") return;
     if (changes.enabled) app.enabled = changes.enabled.newValue !== false;
+    if (changes.leftRecommendations) app.leftRecommendations = changes.leftRecommendations.newValue === true;
     if (changes.recommendationLayout) {
       app.recommendationLayout = changes.recommendationLayout.newValue === "horizontal"
         ? "horizontal" : "vertical";
@@ -29,12 +30,14 @@
     if (message?.type !== "yt-comments:status") return;
     respond({
       active: Boolean(app.placement), enabled: app.enabled,
+      leftRecommendations: app.leftRecommendations,
       recommendationLayout: app.recommendationLayout, watchPage: location.pathname === "/watch"
     });
   }
 
   function loadSettings(settings) {
     app.enabled = settings.enabled !== false;
+    app.leftRecommendations = settings.leftRecommendations === true;
     app.recommendationLayout = settings.recommendationLayout === "horizontal" ? "horizontal" : "vertical";
   }
 
@@ -55,10 +58,11 @@
 
   app.start = function start() {
     listenToPage();
+    app.listenToLeftDrawer();
     chrome.storage.onChanged.addListener(updateSettings);
     chrome.runtime.onMessage.addListener(respondStatus);
     app.observe();
-    chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical" })
+    chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical", leftRecommendations: false })
       .then(loadSettings).catch(() => {}).finally(finishStartup);
   };
 }

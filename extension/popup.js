@@ -4,6 +4,7 @@ const toggle = document.querySelector("#enabled");
 const status = document.querySelector("#status");
 const layout = document.querySelector("#recommendation-layout");
 const layoutHint = document.querySelector("#layout-hint");
+const leftToggle = document.querySelector("#left-recommendations");
 
 function updateLayoutHint() {
   layoutHint.textContent = layout.value === "horizontal"
@@ -68,12 +69,28 @@ function layoutChanged() {
   saveSetting(layout, { recommendationLayout: layout.value }, layoutSaved, layoutSaveFailed);
 }
 
+function leftSaved() {
+  leftToggle.dataset.saved = String(leftToggle.checked);
+}
+
+function leftSaveFailed() {
+  leftToggle.checked = leftToggle.dataset.saved === "true";
+  status.textContent = "Ayar kaydedilemedi. Tekrar deneyebilirsin.";
+}
+
+function leftChanged() {
+  saveSetting(leftToggle, { leftRecommendations: leftToggle.checked }, leftSaved, leftSaveFailed);
+}
+
 function loadSettings(settings) {
   toggle.checked = settings.enabled !== false;
   layout.value = settings.recommendationLayout === "horizontal" ? "horizontal" : "vertical";
   layout.dataset.saved = layout.value;
   layout.disabled = false;
   toggle.disabled = false;
+  leftToggle.checked = settings.leftRecommendations === true;
+  leftToggle.disabled = false;
+  leftSaved();
   updateLayoutHint();
   refreshStatus();
 }
@@ -84,5 +101,6 @@ function loadFailed() {
 
 toggle.addEventListener("change", toggleChanged);
 layout.addEventListener("change", layoutChanged);
-chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical" })
+leftToggle.addEventListener("change", leftChanged);
+chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical", leftRecommendations: false })
   .then(loadSettings).catch(loadFailed);

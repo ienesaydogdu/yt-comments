@@ -3,6 +3,7 @@
 globalThis["yt-comments"] = {
   enabled: true,
   recommendationLayout: "vertical",
+  leftRecommendations: false,
   ready: false,
   navigating: false,
   placement: null,

@@ -35,11 +35,15 @@
     }
   }
 
+  app.recommendationCards = function recommendationCards(related) {
+    return [...related.querySelectorAll(cardSelector)]
+      .filter((node) => !node.parentElement.closest(cardSelector));
+  };
+
   app.decorateRail = function decorateRail() {
     const related = app.placement.related.node;
     app.clearRail();
-    const cards = [...related.querySelectorAll(cardSelector)]
-      .filter((node) => !node.parentElement.closest(cardSelector));
+    const cards = app.recommendationCards(related);
     if (!cards.length) return;
     const track = findTrack(cards, related);
     track.setAttribute("data-yt-comments-track-root", "");

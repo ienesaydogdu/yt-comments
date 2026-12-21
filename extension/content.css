@@ -1,4 +1,4 @@
-ytd-watch-flexy[data-yt-comments] {
+ytd-watch-flexy[data-yt-comments], #yt-comments-left-panel, #yt-comments-left-edge {
   --yt-comments-default-background: #fff;
   --yt-comments-default-text: #0f0f0f;
   --yt-comments-default-secondary: #606060;
@@ -9,7 +9,7 @@ ytd-watch-flexy[data-yt-comments] {
   --yt-comments-border: var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer, var(--yt-comments-default-border)));
 }
 
-html[dark] ytd-watch-flexy[data-yt-comments] {
+html[dark] ytd-watch-flexy[data-yt-comments], html[dark] :is(#yt-comments-left-panel, #yt-comments-left-edge) {
   --yt-comments-default-background: #0f0f0f;
   --yt-comments-default-text: #f1f1f1;
   --yt-comments-default-secondary: #aaa;

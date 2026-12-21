@@ -7,6 +7,7 @@ Video izlerken yorumları okumak için küçük bir Chrome / Edge eklentisi.
 - Yorumları videonun sağındaki öneriler alanına taşır.
 - Önerilen videoları, açıklamanın altındaki eski yorum konumuna taşır.
 - Ayarlardan **Dikey liste** veya **Yatay şerit** görünümü seçilebilir.
+- İsteğe bağlı **Soldan açılan öneriler** ile aynı öneriler sol kenardan açılan dikey panelde de gösterilir.
 - Yorumlar kendi panelinde kayar; yorumların üzerindeyken fare tekerleğini kullanmak ana sayfayı kaydırmaz.
 - YouTube'un mevcut yorumlarını ve önerilerini kullanır; yorumları başka bir sunucudan çekmez.
 - Açma / kapama ve öneri görünümü tercihlerini bu cihazda saklar.
@@ -33,6 +34,8 @@ Tarayıcının eklentiler menüsünden **YouTube Comments** simgesini açarak d�
 
 **Önerilen videolar** ayarından iki görünüm arasında geçiş yapabilirsin:
 
+**Soldan açılan öneriler** varsayılan olarak kapalıdır. Açarsan imleci ekranın sol kenarında 1 saniye tutarak aynı yüklenmiş önerileri dikey panelde görebilirsin. Sayfanın neresinde olduğundan bağımsız açılır, kendi içinde kayar ve ana videonun boyutunu değiştirmez. Alttaki öneriler yerinde kalır. Panelden ayrılarak, dışarıya tıklayarak, Escape ile veya kapatma düğmesiyle kapatabilirsin. Sol kenardaki küçük düğme klavyeyle de kullanılabilir.
+
 - **Dikey liste — sayfayı aşağı kaydır:** Önceki sürümdeki düzen. Öneriler aşağı doğru listelenir, ana sayfa kaydırılabilir. Varsayılan seçimdir.
 - **Yatay şerit — sayfa sabit kalsın:** Öneriler açıklamanın altındaki tek satırda görünür. Videoların üzerinde fare tekerleğini aşağı çevirince sağa, yukarı çevirince sola kayar. Şeridin başında veya sonunda ana sayfaya kaydırma aktarılmaz. Dokunmatik yüzeyin yatay hareketi ve şeridin kaydırma çubuğu da kullanılabilir. Ctrl + tekerlek yakınlaştırması korunur.
 
@@ -44,7 +47,7 @@ En az 1100 CSS piksel genişliğinde ve YouTube'un iki sütun gösterdiği pence
 
 ## Gizlilik ve izinler
 
-Eklenti yalnızca `https://www.youtube.com/*` üzerinde çalışır. Tek ek izin `storage`: görünüm tercihlerini cihazda saklamak içindir. Eklentinin kendi sunucusu, analitik sistemi, API anahtarı veya harici ağ isteği yoktur. YouTube'un kendi sayfa istekleri devam eder.
+Eklenti yalnızca `https://www.youtube.com/*` üzerinde çalışır. Tek ek izin `storage`: görünüm tercihlerini cihazda saklamak içindir. Eklentinin kendi sunucusu, analitik sistemi veya API anahtarı yoktur. Sol panel, sayfadaki YouTube küçük resim adreslerini kullanır; bu görseller tarayıcıda yüklenir. YouTube'un kendi sayfa istekleri devam eder.
 
 ## Geliştirme ve doğrulama
 

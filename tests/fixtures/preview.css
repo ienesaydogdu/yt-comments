@@ -22,6 +22,8 @@ article { padding: 18px 0; border-bottom: 1px solid #ddd; }
 #related, ytd-item-section-renderer { display: block; }
 yt-lockup-view-model { display: block; margin: 12px 0; }
 .yt-lockup-view-model { display: flex; gap: 12px; }
+.yt-lockup-view-model h3 { margin: 0; font-size: 14px; }
+.yt-lockup-view-model a { color: inherit; text-decoration: none; }
 .yt-lockup-view-model__content-image {
   height: 110px;
   width: 190px;

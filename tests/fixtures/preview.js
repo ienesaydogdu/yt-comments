@@ -1,7 +1,7 @@
 "use strict";
 
 const listeners = [];
-const settings = { enabled: true, recommendationLayout: "vertical" };
+const settings = { enabled: true, recommendationLayout: "vertical", leftRecommendations: false };
 
 async function writeSettings(values) {
   const changes = {};
@@ -23,8 +23,8 @@ window.chrome = {
 function addCard(index) {
   const card = document.createElement("yt-lockup-view-model");
   card.innerHTML = `<div class="yt-lockup-view-model">
-    <div class="yt-lockup-view-model__content-image">Video ${index}</div>
-    <div>Önerilen video ${index}<br>Kanal adı</div></div>`;
+    <a class="yt-lockup-view-model__content-image" href="/watch?v=fixture-${index}">Video ${index}</a>
+    <div><h3>Önerilen video ${index}</h3><div class="yt-content-metadata-view-model">Kanal adı</div></div></div>`;
   document.querySelector("#contents").append(card);
 }
 
@@ -53,4 +53,5 @@ for (const mode of ["horizontal", "vertical"]) {
   document.querySelector(`#${mode}`).onclick = () => writeSettings({ recommendationLayout: mode });
 }
 document.querySelector("#theme").onclick = () => document.documentElement.toggleAttribute("dark");
+document.querySelector("#preview-left").onchange = (event) => writeSettings({ leftRecommendations: event.target.checked });
 setInterval(updateMetrics, 200);
