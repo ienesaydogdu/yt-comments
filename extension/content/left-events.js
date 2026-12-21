@@ -50,10 +50,18 @@
     } else if (inside && scrollKeys.has(event.key)) event.stopPropagation();
   }
 
+  function visibilityChanged() {
+    app.cancelLeftDwell();
+    const drawer = app.leftDrawer;
+    if (!drawer) return;
+    if (document.hidden) app.stopLeftMetadata(drawer);
+    else app.queueLeftMetadata(drawer);
+  }
+
   app.listenToLeftDrawer = function listenToLeftDrawer() {
     document.addEventListener("mousemove", mouseMoved, { passive: true });
     document.addEventListener("mouseleave", app.cancelLeftDwell);
-    document.addEventListener("visibilitychange", app.cancelLeftDwell);
+    document.addEventListener("visibilitychange", visibilityChanged);
     document.addEventListener("pointerdown", outsideClicked);
     document.addEventListener("keydown", keyPressed);
     window.addEventListener("blur", app.cancelLeftDwell);

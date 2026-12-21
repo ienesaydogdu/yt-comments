@@ -28,12 +28,16 @@ html[dark] #yt-comments-left-panel { color-scheme: dark; }
 .yt-comments-left-scroll { flex: 1; min-height: 0; padding: 0 16px 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .yt-comments-left-list { list-style: none; margin: 0; padding: 0; }
 .yt-comments-left-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: start; gap: 12px; padding: 12px 0; color: inherit; text-decoration: none; }
-.yt-comments-left-thumbnail { display: block; width: 128px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--yt-comments-border); }
+.yt-comments-left-thumbnail { position: relative; display: block; width: 128px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--yt-comments-border); }
+.yt-comments-left-duration { position: absolute; right: 4px; bottom: 4px; padding: 1px 4px; border-radius: 4px; color: #fff; background: #000c; font-size: 12px; }
+.yt-comments-left-badges { font-weight: 600; }
 .yt-comments-left-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .yt-comments-left-caption { min-width: 0; }
 .yt-comments-left-caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; font-weight: 500; line-height: 1.4; }
 .yt-comments-left-caption small { display: block; margin-top: 6px; color: var(--yt-comments-secondary); font-size: 12px; line-height: 1.4; }
 .yt-comments-left-empty { color: var(--yt-comments-secondary); line-height: 1.5; }
+.yt-comments-left-loading { padding: 10px 16px; border-top: 1px solid var(--yt-comments-border); font-size: 12px; color: var(--yt-comments-secondary); }
+.yt-comments-left-loading button { margin-left: 8px; padding: 4px 8px; border: 1px solid var(--yt-comments-border); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
 #yt-comments-left-panel :is(a, button, [tabindex]):focus-visible { outline: 2px solid #3ea6ff; outline-offset: -2px; }
 #yt-comments-left-edge {
   position: fixed;

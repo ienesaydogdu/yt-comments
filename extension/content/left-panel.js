@@ -47,9 +47,10 @@
     drawer.observer = new MutationObserver(app.schedule);
     drawer.observer.observe(app.placement.related.node, {
       childList: true, subtree: true, characterData: true, attributes: true,
-      attributeFilter: ["href", "src", "srcset", "title", "aria-label", "data-src", "data-thumb"]
+      attributeFilter: ["href", "src", "srcset", "title", "aria-label", "data-src", "data-thumb", "class"]
     });
     app.leftDrawer = drawer;
+    app.initLeftMetadata(drawer);
   }
 
   app.leftDrawerAvailable = function leftDrawerAvailable() {
@@ -72,6 +73,7 @@
     drawer.panel.setAttribute("data-yt-comments-open", "");
     drawer.edge.setAttribute("aria-expanded", "true");
     if (keyboard) drawer.scroll.focus({ preventScroll: true });
+    app.prepareLeftRecommendations(drawer);
   };
 
   function restoreFocus(drawer, keyboard) {
@@ -85,6 +87,7 @@
     app.cancelLeftDwell();
     const drawer = app.leftDrawer;
     if (!drawer) return;
+    app.stopLeftMetadata(drawer);
     restoreFocus(drawer, keyboard);
     drawer.open = false;
     drawer.panel.setAttribute("inert", "");
@@ -98,6 +101,7 @@
     if (!drawer) return;
     app.closeLeftDrawer();
     drawer.observer.disconnect();
+    drawer.source.removeEventListener("scroll", drawer.originalScrolled);
     drawer.panel.remove();
     drawer.edge.remove();
     app.leftDrawer = null;

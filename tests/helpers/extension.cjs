@@ -5,7 +5,8 @@ const root = path.join(__dirname, "../../extension");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
 
 function loadExtension(window) {
-  for (const file of manifest.content_scripts[0].js) {
+  const scripts = [...manifest.content_scripts].reverse().flatMap((entry) => entry.js || []);
+  for (const file of scripts) {
     window.eval(fs.readFileSync(path.join(root, file), "utf8"));
   }
 }

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Read view counts from current camel-case and older Wiz metadata classes, and preserve count-only or inline metadata rows.
+
+- Share native recommendation continuations between the left drawer and original list, and mirror view counts, publication text, duration and badges alongside channel metadata.
+
+- Load missing left-drawer titles, channels, and thumbnails on opening and scrolling using bounded, cached YouTube oEmbed requests, with cancellation and retry handling.
+
 - Add an opt-in left recommendation drawer with a 0.3-second edge hover, independent scrolling, and keyboard access, without resizing the player.
 
 - Remove the comments panel's restore button and toolbar, leaving more room for comments.

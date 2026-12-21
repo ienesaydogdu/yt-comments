@@ -36,6 +36,10 @@ Tarayıcının eklentiler menüsünden **YouTube Comments** simgesini açarak d�
 
 **Soldan açılan öneriler** varsayılan olarak kapalıdır. Açarsan imleci ekranın sol kenarında 0,3 saniye tutarak aynı yüklenmiş önerileri dikey panelde görebilirsin. Sayfanın neresinde olduğundan bağımsız açılır, kendi içinde kayar ve ana videonun boyutunu değiştirmez. Alttaki öneriler yerinde kalır. Panelden ayrılarak, dışarıya tıklayarak, Escape ile veya kapatma düğmesiyle kapatabilirsin. Sol kenardaki küçük düğme klavyeyle de kullanılabilir.
 
+Sol panel açılınca ve kaydırılınca görünür veya yakındaki videoların eksik başlık, kanal ve küçük resim bilgileri YouTube'un oEmbed adresinden istenir. Aynı anda en fazla iki metadata isteği çalışır; sonuçlar video değişene kadar bellekte tutulur. Panel kapanınca bekleyen metadata istekleri iptal edilir. Bilgi alınamazsa **Yeniden dene** düğmesi görünür.
+
+Sol panelin sonuna gelince YouTube'un kendi devam yükleyicisi yeni önerileri orijinal listeye ekler; aynı kartlar solda da görünür. Orijinal listeden gelen ekleme, silme ve metadata değişiklikleri de sola yansır. Orijinal yatay şeridin sonunda da aynı liste için yeni öneriler istenir. Kartlarda YouTube'un sağladığı başlık, kanal, izlenme sayısı, yayın zamanı, süre ve rozetler gösterilir; eksik izlenme veya tarih bilgisi üretilmez. Devam isteği sürerken sol paneli kapatırsan yeni kartlar orijinal listeye eklenmeye devam eder ve tekrar açınca solda görünür.
+
 - **Dikey liste — sayfayı aşağı kaydır:** Önceki sürümdeki düzen. Öneriler aşağı doğru listelenir, ana sayfa kaydırılabilir. Varsayılan seçimdir.
 - **Yatay şerit — sayfa sabit kalsın:** Öneriler açıklamanın altındaki tek satırda görünür. Videoların üzerinde fare tekerleğini aşağı çevirince sağa, yukarı çevirince sola kayar. Şeridin başında veya sonunda ana sayfaya kaydırma aktarılmaz. Dokunmatik yüzeyin yatay hareketi ve şeridin kaydırma çubuğu da kullanılabilir. Ctrl + tekerlek yakınlaştırması korunur.
 
@@ -47,7 +51,9 @@ En az 1100 CSS piksel genişliğinde ve YouTube'un iki sütun gösterdiği pence
 
 ## Gizlilik ve izinler
 
-Eklenti yalnızca `https://www.youtube.com/*` üzerinde çalışır. Tek ek izin `storage`: görünüm tercihlerini cihazda saklamak içindir. Eklentinin kendi sunucusu, analitik sistemi veya API anahtarı yoktur. Sol panel, sayfadaki YouTube küçük resim adreslerini kullanır; bu görseller tarayıcıda yüklenir. YouTube'un kendi sayfa istekleri devam eder.
+Eklenti yalnızca `https://www.youtube.com/*` üzerinde çalışır. Tek ek izin `storage`: görünüm tercihlerini cihazda saklamak içindir. Eklentinin kendi sunucusu, analitik sistemi veya API anahtarı yoktur. Sol panel, eksik video bilgilerini yalnızca video kimliğini kullanarak doğrudan YouTube'un oEmbed adresinden, çerez göndermeden ister. Sayfadaki veya YouTube yanıtındaki küçük resimler tarayıcıda yüklenir. Yanıtlar mevcut video boyunca bellekte tutulur, HTML olarak çalıştırılmaz. YouTube'un kendi sayfa istekleri devam eder.
+
+Yeni öneriler YouTube'un mevcut sayfa bileşeni ve oturumuyla yüklenir. Eklenti kimlik doğrulama bilgilerini veya devam tokenlarını çıkarmaz. Sayfa bağlamında çalışan küçük köprü yalnızca etkin video sayfasındaki öneri listesi için kartları hazırlama ve devam yükleme işlemlerini kabul eder.
 
 ## Geliştirme ve doğrulama
 
@@ -76,6 +82,7 @@ Gerçek tarayıcıda kontrol edilecekler:
 - Popup ile kapat: yorumlar ve öneriler eski konumlarına dönsün.
 - Sinema modu, tam ekran, pencere boyutu, açık / koyu tema ve oynatma listesi ile kontrol et.
 - Yatay şeritte iki yönde kaydır, iki uca ulaş; ana sayfa sabit kalsın. Görünüm seçimini değiştir ve sayfayı yenile; tercih korunsun.
+- Sol listenin sonundan yeni öneriler yükle, orijinal listede de göründüğünü kontrol et. Orijinalden yüklenen/silinen kartları ve değişen izlenme bilgilerini solda kontrol et; ana video ölçüsü değişmesin.
 
 Chrome içerik betikleri için [resmi başvuru](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts).
 

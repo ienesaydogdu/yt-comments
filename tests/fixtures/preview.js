@@ -23,8 +23,12 @@ window.chrome = {
 function addCard(index) {
   const card = document.createElement("yt-lockup-view-model");
   card.innerHTML = `<div class="yt-lockup-view-model">
-    <a class="yt-lockup-view-model__content-image" href="/watch?v=fixture-${index}">Video ${index}</a>
-    <div><h3>Önerilen video ${index}</h3><div class="yt-content-metadata-view-model">Kanal adı</div></div></div>`;
+    <a class="yt-lockup-view-model__content-image" href="/watch?v=meta${String(index).padStart(7, "0")}">Video ${index}</a>
+    <div><h3>Önerilen video ${index}</h3><yt-content-metadata-view-model class="ytContentMetadataViewModelHost">
+    <div class="ytContentMetadataViewModelMetadataRow"><span class="ytContentMetadataViewModelMetadataText"><a href="/@channel-${index}">Kanal ${index}</a></span></div>
+    <div class="ytContentMetadataViewModelMetadataRow"><span class="ytContentMetadataViewModelMetadataText">${index} B görüntüleme</span><span class="ytContentMetadataViewModelMetadataText">${index} gün önce</span></div>
+    </yt-content-metadata-view-model><ytd-thumbnail-overlay-time-status-renderer>12:34</ytd-thumbnail-overlay-time-status-renderer></div></div>`;
+  card.querySelector("a").insertAdjacentHTML("afterbegin", '<img alt="" src="https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg">');
   document.querySelector("#contents").append(card);
 }
 
