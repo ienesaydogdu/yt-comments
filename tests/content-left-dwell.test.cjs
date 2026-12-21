@@ -10,27 +10,27 @@ test("left recommendations are opt-in and can be enabled without reloading", asy
   assert.equal(s.app.leftDrawer.open, false);
 });
 
-test("left edge requires one continuous second and tolerates pointer jitter", async (t) => {
+test("left edge requires 300 continuous milliseconds and tolerates pointer jitter", async (t) => {
   const s = await setupLeft(t), advance = dwellClock(s.w);
   s.move(1);
-  advance(700);
+  advance(100);
   s.move(9);
-  advance(299);
+  advance(199);
   assert.equal(s.app.leftDrawer.open, false);
   advance(1);
   assert.equal(s.app.leftDrawer.open, true);
   assert.equal(s.q("#yt-comments-left-panel").getAttribute("aria-hidden"), "false");
 });
 
-test("leaving the edge cancels opening and reentry starts a full second", async (t) => {
+test("leaving the edge cancels opening and reentry starts a full 300 milliseconds", async (t) => {
   const s = await setupLeft(t), advance = dwellClock(s.w);
   s.move(1);
-  advance(900);
+  advance(200);
   s.move(13);
   advance(200);
   assert.equal(s.app.leftDrawer.open, false);
   s.move(1);
-  advance(999);
+  advance(299);
   assert.equal(s.app.leftDrawer.open, false);
   advance(1);
   assert.equal(s.app.leftDrawer.open, true);

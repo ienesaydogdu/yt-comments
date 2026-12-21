@@ -31,7 +31,7 @@
     drawer.timer = window.setTimeout(() => {
       drawer.timer = null;
       if (app.leftDrawer === drawer) app.openLeftDrawer();
-    }, 1000);
+    }, 300);
   }
 
   function outsideClicked(event) {

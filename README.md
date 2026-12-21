@@ -10,7 +10,7 @@ A small Manifest V3 extension for desktop Chrome and Edge.
 - Move native comments into an independently scrolling right sidebar.
 - Move recommendations below the video.
 - Choose a vertical recommendation list or a horizontal strip in the extension popup.
-- Optionally open a vertical recommendation drawer by holding the pointer at the left edge for one second.
+- Optionally open a vertical recommendation drawer by holding the pointer at the left edge for 0.3 seconds.
 - In horizontal mode, use the mouse wheel over recommendations to scroll left or right
   while the main page stays still.
 - Restore the original layout with a toggle, or automatically in theater mode,
@@ -40,7 +40,7 @@ Open **YouTube Comments** in the browser toolbar to change the layout:
 | **Yatay şerit** | Recommendations scroll horizontally with the wheel; the main page stays fixed. |
 | **Soldan açılan öneriler** | Adds a fixed left drawer showing the same loaded recommendations vertically. Off by default. |
 
-Hold the pointer at the left edge for one second to open the optional drawer, regardless
+Hold the pointer at the left edge for 0.3 seconds to open the optional drawer, regardless
 of page scroll. It scrolls independently and overlays the page without resizing the player.
 Move outside the drawer, click outside it, press Escape, or use its close button to dismiss it.
 Its small edge button also supports keyboard access. The original recommendations remain below the video.

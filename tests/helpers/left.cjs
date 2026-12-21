@@ -21,7 +21,7 @@ function dwellClock(w) {
   const jobs = new Map();
   let now = 0, next = -1;
   w.setTimeout = (callback, delay) => {
-    if (delay !== 1000) return schedule(callback, delay);
+    if (delay !== 300) return schedule(callback, delay);
     const id = next--;
     jobs.set(id, { due: now + delay, callback });
     return id; };

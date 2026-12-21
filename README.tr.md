@@ -34,7 +34,7 @@ Tarayıcının eklentiler menüsünden **YouTube Comments** simgesini açarak d�
 
 **Önerilen videolar** ayarından iki görünüm arasında geçiş yapabilirsin:
 
-**Soldan açılan öneriler** varsayılan olarak kapalıdır. Açarsan imleci ekranın sol kenarında 1 saniye tutarak aynı yüklenmiş önerileri dikey panelde görebilirsin. Sayfanın neresinde olduğundan bağımsız açılır, kendi içinde kayar ve ana videonun boyutunu değiştirmez. Alttaki öneriler yerinde kalır. Panelden ayrılarak, dışarıya tıklayarak, Escape ile veya kapatma düğmesiyle kapatabilirsin. Sol kenardaki küçük düğme klavyeyle de kullanılabilir.
+**Soldan açılan öneriler** varsayılan olarak kapalıdır. Açarsan imleci ekranın sol kenarında 0,3 saniye tutarak aynı yüklenmiş önerileri dikey panelde görebilirsin. Sayfanın neresinde olduğundan bağımsız açılır, kendi içinde kayar ve ana videonun boyutunu değiştirmez. Alttaki öneriler yerinde kalır. Panelden ayrılarak, dışarıya tıklayarak, Escape ile veya kapatma düğmesiyle kapatabilirsin. Sol kenardaki küçük düğme klavyeyle de kullanılabilir.
 
 - **Dikey liste — sayfayı aşağı kaydır:** Önceki sürümdeki düzen. Öneriler aşağı doğru listelenir, ana sayfa kaydırılabilir. Varsayılan seçimdir.
 - **Yatay şerit — sayfa sabit kalsın:** Öneriler açıklamanın altındaki tek satırda görünür. Videoların üzerinde fare tekerleğini aşağı çevirince sağa, yukarı çevirince sola kayar. Şeridin başında veya sonunda ana sayfaya kaydırma aktarılmaz. Dokunmatik yüzeyin yatay hareketi ve şeridin kaydırma çubuğu da kullanılabilir. Ctrl + tekerlek yakınlaştırması korunur.
