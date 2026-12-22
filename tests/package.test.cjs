@@ -9,7 +9,8 @@ test("manifest references packaged modules and only requests preference storage"
   assert.deepEqual(manifest.permissions, ["storage"]);
   assert.deepEqual(manifest.content_scripts[0].matches, ["https://www.youtube.com/*"]);
   const assets = [...manifest.content_scripts.flatMap((entry) => [...(entry.js || []), ...(entry.css || [])]), manifest.action.default_popup];
-  for (const file of assets) assert.ok(fs.existsSync(path.join(root, file)), file);
+  const icons = [...Object.values(manifest.icons || {}), manifest.action.default_icon];
+  for (const file of [...assets, ...icons]) assert.ok(fs.existsSync(path.join(root, file)), file);
   assert.equal(manifest.content_scripts[1].world, "MAIN");
   assert.deepEqual(manifest.content_scripts[1].js, ["content/native-bridge.js"]);
 });

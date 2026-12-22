@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the selected two-panel logo as the extension icon, popup logo, and documentation mark.
+
 - Remove the horizontal recommendation strip, its popup selector, page scroll lock, and player sizing overrides; keep native vertical recommendations and the optional left drawer.
 
 - Read view counts from current camel-case and older Wiz metadata classes, and preserve count-only or inline metadata rows.

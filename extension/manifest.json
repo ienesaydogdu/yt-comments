@@ -4,8 +4,10 @@
   "version": "0.2.1",
   "description": "YouTube yorumlarını videonun sağına, önerilen videoları aşağıya taşır. İzlerken yorumları bağımsız kaydırın.",
   "permissions": ["storage"],
+  "icons": { "128": "icons/yt-comments.png" },
   "action": {
     "default_title": "YouTube Comments",
+    "default_icon": "icons/yt-comments.png",
     "default_popup": "popup.html"
   },
   "content_scripts": [{

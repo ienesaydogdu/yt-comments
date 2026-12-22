@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { width: 320px; margin: 0; padding: 24px; }
 header { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; }
-.mark { display: grid; place-items: center; width: 42px; height: 42px; background: #e1efe6; color: #22754c; font-size: 27px; border-radius: 12px; }
+.mark { display: block; width: 56px; height: 42px; flex: 0 0 auto; object-fit: cover; }
 h1 { font-size: 22px; margin: 0 0 3px; letter-spacing: -0.6px; }
 header p { margin: 0; font-size: 12px; color: #68726b; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -26,7 +26,7 @@ footer { border-top: 1px solid #e2e7e3; padding-top: 14px; margin-top: 20px; fon
 @media (prefers-color-scheme: dark) {
   :root { background: #171d19; color: #edf2ee; }
   header p, #status, .hint, footer { color: #a0b0a5; }
-  .mark, .comments { background: #243e2e; color: #a1d6b5; }
+  .comments { background: #243e2e; color: #a1d6b5; }
   .video, .related { background: #2a342d; color: #b0c1b5; }
   i { background: #466d54; }
   footer { border-color: #344037; }

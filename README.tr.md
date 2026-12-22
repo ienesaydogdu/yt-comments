@@ -1,5 +1,7 @@
 # YouTube Comments
 
+<img src="extension/icons/yt-comments.png" alt="YouTube Comments logosu" width="128" height="128">
+
 [English](README.md) · [Katkıda bulunma](CONTRIBUTING.md) · [Sürüm notları](CHANGELOG.md)
 
 Video izlerken yorumları okumak için küçük bir Chrome / Edge eklentisi.

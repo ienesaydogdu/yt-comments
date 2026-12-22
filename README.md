@@ -1,5 +1,7 @@
 # YouTube Comments
 
+<img src="extension/icons/yt-comments.png" alt="YouTube Comments logo" width="128" height="128">
+
 Watch a YouTube video and read its comments side by side.
 A small Manifest V3 extension for desktop Chrome and Edge.
 
