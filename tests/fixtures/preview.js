@@ -1,7 +1,7 @@
 "use strict";
 
 const listeners = [];
-const settings = { enabled: true, recommendationLayout: "vertical", leftRecommendations: false };
+const settings = { enabled: true, leftRecommendations: false };
 
 async function writeSettings(values) {
   const changes = {};
@@ -39,23 +39,18 @@ function addComment(index) {
 }
 
 function updateMetrics() {
-  const rail = document.querySelector("#related");
-  const recommendations = document.querySelector("#yt-comments-recommendations");
   const metrics = document.querySelector("#metrics");
   const text = [
-    `viewport=${innerWidth}x${innerHeight}`, `pageY=${scrollY}`, `railX=${Math.round(rail.scrollLeft)}`,
-    `railWidth=${rail.scrollWidth}/${rail.clientWidth}`,
-    `bottom=${Math.round(recommendations?.getBoundingClientRect().bottom || 0)}`,
-    `locked=${document.documentElement.hasAttribute("data-yt-comments-page-fixed")}`
+    `viewport=${innerWidth}x${innerHeight}`, `pageY=${scrollY}`,
+    `original=${document.querySelectorAll("#related yt-lockup-view-model").length}`,
+    `left=${document.querySelectorAll(".yt-comments-left-list li").length}`
   ].join("; ");
   if (metrics.textContent !== text) metrics.textContent = text;
 }
 
 for (let index = 1; index <= 18; index++) addCard(index);
 for (let index = 1; index <= 35; index++) addComment(index);
-for (const mode of ["horizontal", "vertical"]) {
-  document.querySelector(`#${mode}`).onclick = () => writeSettings({ recommendationLayout: mode });
-}
+document.querySelector("#preview-enabled").onchange = (event) => writeSettings({ enabled: event.target.checked });
 document.querySelector("#theme").onclick = () => document.documentElement.toggleAttribute("dark");
 document.querySelector("#preview-left").onchange = (event) => writeSettings({ leftRecommendations: event.target.checked });
 setInterval(updateMetrics, 200);

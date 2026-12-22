@@ -96,14 +96,16 @@ test("moving toward the sliding panel keeps it open before hit testing catches u
   assert.equal(s.app.leftDrawer.open, true);
 });
 
-test("changing recommendation mode keeps the same independent drawer", async (t) => {
+test("unrelated settings keep the same independent drawer", async (t) => {
   const s = await setupLeft(t);
   s.open();
   const panel = s.q("#yt-comments-left-panel"), player = s.q("#player").outerHTML;
-  await s.setLayout("horizontal");
+  await s.w.chrome.storage.local.set({ unrelatedPreference: true });
+  await s.flush();
   assert.equal(s.q("#yt-comments-left-panel"), panel);
   assert.equal(s.app.leftDrawer.open, true);
   assert.equal(s.q("#player").outerHTML, player);
-  await s.setLayout("vertical");
+  await s.w.chrome.storage.local.set({ unrelatedPreference: false });
+  await s.flush();
   assert.equal(s.q("#yt-comments-left-panel"), panel);
 });

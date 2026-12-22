@@ -9,10 +9,8 @@ A small Manifest V3 extension for desktop Chrome and Edge.
 
 - Move native comments into an independently scrolling right sidebar.
 - Move recommendations below the video.
-- Choose a vertical recommendation list or a horizontal strip in the extension popup.
+- Keep recommendations in their native vertical list and scroll the page normally.
 - Optionally open a vertical recommendation drawer by holding the pointer at the left edge for 0.3 seconds.
-- In horizontal mode, use the mouse wheel over recommendations to scroll left or right
-  while the main page stays still.
 - Restore the original layout with a toggle, or automatically in theater mode,
   fullscreen, and narrow windows.
 - Keep preferences locally; no account, API key, or extension server is needed.
@@ -32,12 +30,11 @@ No build step or Node.js installation is required to use the extension.
 If you downloaded a release ZIP, extract it first and select the extracted folder
 that directly contains `manifest.json`.
 
-Open **YouTube Comments** in the browser toolbar to change the layout:
+Open **YouTube Comments** in the browser toolbar to configure the panels:
 
 | Setting | Behavior |
 | --- | --- |
-| **Dikey liste** | Recommendations form a vertical list; the main page can scroll. |
-| **Yatay şerit** | Recommendations scroll horizontally with the wheel; the main page stays fixed. |
+| **Yorumları sağa taşı** | Move comments to the right; recommendations stay in a vertical list below the video. |
 | **Soldan açılan öneriler** | Adds a fixed left drawer showing the same loaded recommendations vertically. Off by default. |
 
 Hold the pointer at the left edge for 0.3 seconds to open the optional drawer, regardless
@@ -52,12 +49,11 @@ pending metadata requests. A retry button appears when information cannot be ret
 
 Reaching the drawer's end asks YouTube's native continuation renderer for more recommendations.
 New items are added to the original list and mirrored into the drawer. Updates, removals and
-metadata changes made by YouTube also appear in the drawer. The original horizontal strip can
-request the same continuation at its end. Titles, channel names, view counts, publication text,
+metadata changes made by YouTube also appear in the drawer. The original list retains YouTube's
+native scrolling and loading behavior. Titles, channel names, view counts, publication text,
 duration and badges are shown when provided by YouTube. No view counts or dates are invented.
 
-In horizontal mode, the player fits above the video information and recommendation
-strip. Long video information and comments scroll inside their own areas.
+The extension does not override the player size or lock the page's scrolling.
 
 ## Compatibility
 
@@ -104,10 +100,8 @@ docs/        Publishing and release instructions
 ```
 
 DOM tests cover native node preservation, settings, navigation, restoration,
-filter placement, and wheel handling. They do not replace testing on real YouTube.
+filter preservation, native scrolling, and shared recommendation loading. They do not replace testing on real YouTube.
 `npm run check` also enforces a 200-line file limit and a 15-line function limit.
-Version 0.2.1 was also checked in Chrome for visible video playback, inline filters,
-and horizontal wheel scrolling without moving the main page.
 
 For publishing and release packaging, see [docs/publishing.md](docs/publishing.md).
 

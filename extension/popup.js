@@ -2,15 +2,7 @@
 
 const toggle = document.querySelector("#enabled");
 const status = document.querySelector("#status");
-const layout = document.querySelector("#recommendation-layout");
-const layoutHint = document.querySelector("#layout-hint");
 const leftToggle = document.querySelector("#left-recommendations");
-
-function updateLayoutHint() {
-  layoutHint.textContent = layout.value === "horizontal"
-    ? "Videoların üzerinde tekerleği çevir: öneriler sağa/sola aksın. Ana sayfa sabit kalır."
-    : "Öneriler açıklamanın altında dikey listelenir; ana sayfa aşağı kayar.";
-}
 
 function describeStatus(response) {
   if (response.active) return "Hazır. Yorumları sağdaki panelde okuyabilirsin.";
@@ -55,20 +47,6 @@ function toggleChanged() {
     () => window.setTimeout(refreshStatus, 250), toggleSaveFailed);
 }
 
-function layoutSaved() {
-  layout.dataset.saved = layout.value;
-  updateLayoutHint();
-}
-
-function layoutSaveFailed() {
-  layout.value = layout.dataset.saved || "vertical";
-  status.textContent = "Görünüm kaydedilemedi. Tekrar deneyebilirsin.";
-}
-
-function layoutChanged() {
-  saveSetting(layout, { recommendationLayout: layout.value }, layoutSaved, layoutSaveFailed);
-}
-
 function leftSaved() {
   leftToggle.dataset.saved = String(leftToggle.checked);
 }
@@ -84,14 +62,10 @@ function leftChanged() {
 
 function loadSettings(settings) {
   toggle.checked = settings.enabled !== false;
-  layout.value = settings.recommendationLayout === "horizontal" ? "horizontal" : "vertical";
-  layout.dataset.saved = layout.value;
-  layout.disabled = false;
   toggle.disabled = false;
   leftToggle.checked = settings.leftRecommendations === true;
   leftToggle.disabled = false;
   leftSaved();
-  updateLayoutHint();
   refreshStatus();
 }
 
@@ -100,7 +74,6 @@ function loadFailed() {
 }
 
 toggle.addEventListener("change", toggleChanged);
-layout.addEventListener("change", layoutChanged);
 leftToggle.addEventListener("change", leftChanged);
-chrome.storage.local.get({ enabled: true, recommendationLayout: "vertical", leftRecommendations: false })
+chrome.storage.local.get({ enabled: true, leftRecommendations: false })
   .then(loadSettings).catch(loadFailed);

@@ -93,14 +93,6 @@
 
   app.initLeftContinuation = function initLeftContinuation(drawer) {
     drawer.continuation = { pending: false, failed: false, exhausted: false, id: null, before: null };
-    drawer.source = app.placement.related.node;
-    drawer.originalScrolled = () => {
-      const node = drawer.source;
-      if (app.recommendationLayout === "horizontal" && node.clientWidth > 0 && node.scrollWidth - node.clientWidth - node.scrollLeft <= 200) {
-        app.loadMoreRecommendations(drawer);
-      }
-    };
-    drawer.source.addEventListener("scroll", drawer.originalScrolled, { passive: true });
   };
 
   document.addEventListener("yt-comments:native-response", responseReceived);

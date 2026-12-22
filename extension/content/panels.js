@@ -17,7 +17,7 @@
     const header = app.element("div", { class: "yt-comments-recommendations-header" });
     header.append(app.element("h2", {}, "Önerilen videolar"));
     recommendations.append(header, related);
-    return { recommendations, header };
+    return { recommendations };
   }
 
   app.createPanels = function createPanels(comments, related) {

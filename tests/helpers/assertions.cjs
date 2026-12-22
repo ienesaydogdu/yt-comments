@@ -19,8 +19,8 @@ function assertNativeOrder(session) {
   assert.equal(session.related.nextElementSibling.id, "after-related");
 }
 
-function assertLocked(session, expected = true) {
-  assert.equal(session.w.document.documentElement.hasAttribute("data-yt-comments-page-fixed"), expected);
+function assertPageScrollable(session) {
+  assert.equal(session.w.document.documentElement.hasAttribute("data-yt-comments-page-fixed"), false);
 }
 
 function assertSingleNative(session) {
@@ -28,4 +28,4 @@ function assertSingleNative(session) {
   assert.equal(session.w.document.querySelectorAll("#related").length, 1);
 }
 
-module.exports = { assertMounted, assertRestored, assertNativeOrder, assertLocked, assertSingleNative };
+module.exports = { assertMounted, assertRestored, assertNativeOrder, assertPageScrollable, assertSingleNative };

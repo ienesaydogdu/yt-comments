@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { setup } = require("./helpers/setup.cjs");
-const { assertRestored, assertLocked, assertSingleNative } = require("./helpers/assertions.cjs");
+const { assertRestored, assertPageScrollable, assertSingleNative } = require("./helpers/assertions.cjs");
 
 function navigate(s, path) {
   s.fire("yt-navigate-start");
@@ -21,14 +21,14 @@ test("SPA navigation restores nodes before loading the next video", async (t) =>
   assertSingleNative(s);
 });
 
-test("leaving watch pages restores and unlocks the layout", async (t) => {
-  const s = await setup(t, { recommendationLayout: "horizontal" });
+test("leaving watch pages restores native nodes and keeps the page scrollable", async (t) => {
+  const s = await setup(t);
   s.fire("yt-navigate-start");
-  assertLocked(s, false);
+  assertPageScrollable(s);
   navigate(s, "/results?search_query=music");
   await s.flush();
   assertRestored(s);
-  assertLocked(s, false);
+  assertPageScrollable(s);
 });
 
 test("popstate detects a new video and resets the panel", async (t) => {

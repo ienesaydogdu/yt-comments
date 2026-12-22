@@ -50,16 +50,14 @@ test("native changes made while the drawer is closed appear on reopening", async
   assert.equal(s.q(".yt-comments-left-list").children.length, 5);
 });
 
-test("the original horizontal strip can request more into the same native list", async (t) => {
+test("native list loading remains available after disabling the optional drawer", async (t) => {
   const s = await setupContinuation(t);
-  await s.setLayout("horizontal");
-  Object.defineProperty(s.related, "clientWidth", { value: 500 });
-  Object.defineProperty(s.related, "scrollWidth", { value: 1500 });
-  s.related.scrollLeft = 1000;
-  s.related.dispatchEvent(new s.w.Event("scroll"));
+  await s.setLeftRecommendations(false);
+  s.next.polymerController.triggerContinuation();
   assert.equal(s.requests.length, 1);
   finishPage(s, 3, false);
   await s.settle();
+  await s.setLeftRecommendations(true);
   s.open();
   assert.equal(s.q(".yt-comments-left-list").children.length, 5);
 });

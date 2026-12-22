@@ -101,7 +101,6 @@
     if (!drawer) return;
     app.closeLeftDrawer();
     drawer.observer.disconnect();
-    drawer.source.removeEventListener("scroll", drawer.originalScrolled);
     drawer.panel.remove();
     drawer.edge.remove();
     app.leftDrawer = null;

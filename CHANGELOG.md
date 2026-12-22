@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove the horizontal recommendation strip, its popup selector, page scroll lock, and player sizing overrides; keep native vertical recommendations and the optional left drawer.
+
 - Read view counts from current camel-case and older Wiz metadata classes, and preserve count-only or inline metadata rows.
 
 - Share native recommendation continuations between the left drawer and original list, and mirror view counts, publication text, duration and badges alongside channel metadata.

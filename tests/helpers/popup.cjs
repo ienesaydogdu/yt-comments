@@ -29,7 +29,7 @@ async function setupPopup(t, settings = {}, content = null) {
   const dom = new JSDOM(fs.readFileSync(path.join(root, "popup.html"), "utf8"), { runScripts: "outside-only" });
   t.after(() => dom.window.close());
   const state = content?.state ?? {
-    settings: { enabled: true, recommendationLayout: "vertical", ...settings }, changes: [], messages: []
+    settings: { enabled: true, leftRecommendations: false, ...settings }, changes: [], messages: []
   };
   configurePopup(dom.window, state, content);
   const session = createSession(dom.window, state);
@@ -38,10 +38,4 @@ async function setupPopup(t, settings = {}, content = null) {
   return session;
 }
 
-async function changeLayout(session, value) {
-  session.q("#recommendation-layout").value = value;
-  session.q("#recommendation-layout").dispatchEvent(new session.w.Event("change"));
-  await session.flush();
-}
-
-module.exports = { setupPopup, changeLayout };
+module.exports = { setupPopup };

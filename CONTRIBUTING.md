@@ -28,9 +28,9 @@ behavior. Preserve native YouTube nodes and restore their positions when the
 extension is disabled or the page changes. Avoid adding permissions or runtime
 dependencies unless the feature requires them.
 
-For layout changes, check both recommendation modes, wheel scrolling, restoring
-the native layout, video-to-video navigation, theater mode, fullscreen, and narrow
-windows. Include screenshots and identify anything you could not verify.
+For layout changes, check native page scrolling, the optional left recommendation drawer,
+restoring the native layout, video-to-video navigation, theater mode, fullscreen, and narrow
+windows. Preserve the player's original dimensions. Include screenshots and identify anything you could not verify.
 DOM tests do not establish that the real player is visible or that more comments load.
 
 ## Source structure
@@ -50,5 +50,5 @@ The dependency lockfile stores one generated package record per line to stay
 within the file limit. After changing dependencies, run `npm run format:lock`.
 This changes JSON formatting only; do not edit dependency records manually.
 
-Use descriptive commit messages, for example `fix: keep player visible in horizontal mode`.
+Use descriptive commit messages, for example `fix: preserve native player dimensions`.
 Contributions are provided under the project's [MIT license](LICENSE).

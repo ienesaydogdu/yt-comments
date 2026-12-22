@@ -26,8 +26,8 @@ function createWindow(t, options) {
 
 function createState(options) {
   return {
-    settings: { enabled: options.enabled ?? true, recommendationLayout: options.recommendationLayout ?? "vertical",
-      leftRecommendations: options.leftRecommendations ?? false },
+    settings: { enabled: options.enabled ?? true, leftRecommendations: options.leftRecommendations ?? false,
+      ...options.storedSettings },
     wide: true, columns: true, changes: [], messages: [], storageFails: options.storageFails ?? false
   };
 }
@@ -39,7 +39,6 @@ async function setSetting(session, values) {
 
 function attachPreferences(session) {
   session.setEnabled = (value) => setSetting(session, { enabled: value });
-  session.setLayout = (value) => setSetting(session, { recommendationLayout: value });
   session.setLeftRecommendations = (value) => setSetting(session, { leftRecommendations: value });
   session.setWide = (value) => setWide(session, value);
   session.setColumns = (value) => setColumns(session, value);
