@@ -1,86 +1,156 @@
 # YouTube Comments
 
-<img src="extension/icons/yt-comments.png" alt="YouTube Comments logosu" width="128" height="128">
+<p align="center">
+  <img src="extension/icons/yt-comments.png" alt="YouTube Comments logosu" width="160">
+</p>
 
-[English](README.md) · [Katkıda bulunma](CONTRIBUTING.md) · [Sürüm notları](CHANGELOG.md)
+**YouTube videosunu izle, yorumları hemen yanında oku.**
 
-Video izlerken yorumları okumak için küçük bir Chrome / Edge eklentisi.
+YouTube Comments, masaüstü Chrome ve Edge için açık kaynak bir tarayıcı eklentisidir.
+YouTube'un mevcut yorumlarını sağdaki bağımsız kaydırılabilir panele taşır;
+böylece video izlerken yorumları okuyabilirsin.
 
-- Yorumları videonun sağındaki öneriler alanına taşır.
-- Önerilen videoları, açıklamanın altındaki eski yorum konumuna taşır.
-- Öneriler dikey listelenir; ana sayfa normal şekilde kaydırılabilir.
-- İsteğe bağlı **Soldan açılan öneriler** ile aynı öneriler sol kenardan açılan dikey panelde de gösterilir.
-- Yorumlar kendi panelinde kayar; yorumların üzerindeyken fare tekerleğini kullanmak ana sayfayı kaydırmaz.
-- YouTube'un mevcut yorumlarını ve önerilerini kullanır; yorumları başka bir sunucudan çekmez.
-- Yorum paneli ve sol öneri paneli tercihlerini bu cihazda saklar.
+**Chrome ve Edge · Manifest V3 · MIT Lisansı**
+
+[English](README.md) · [Kurulum](#kurulum) · [Katkıda bulunma](CONTRIBUTING.md) · [Sürüm notları](CHANGELOG.md)
+
+## Özellikler
+
+| Özellik | Ne sağlar? |
+| --- | --- |
+| Videonun yanında yorumlar | YouTube yorumlarını sağdaki panelde oku ve kaydır. |
+| Orijinal video boyutu | YouTube'un oynatıcı boyutu ve kontrolleri korunur. |
+| Dikey öneri listesi | Öneriler videonun altında görünür; ana sayfa normal kaydırılır. |
+| İsteğe bağlı sol panel | İmleci sol kenarda **0,3 saniye** tutarak önerileri aç. |
+| Ortak öneri listesi | Yeni öneriler ve orijinal listedeki değişiklikler iki görünüme de yansır. |
+| Video bilgileri | YouTube'un sağladığı kanal, izlenme sayısı, yayın zamanı, süre ve rozetler gösterilir. |
+| Yerel tercihler | Panel ayarları cihazda saklanır. Eklenti hesabı veya API anahtarı gerekmez. |
+
+Yorumların sıralama ve yanıt kontrolleri YouTube'un kendi kontrolleridir.
+Eklenti kapatıldığında, sinema modunda, tam ekranda veya dar düzende orijinal yerleşim geri gelir.
+
+## Yerleşim
+
+```text
+┌──────────────────────────────┬────────────────────┐
+│                              │ Yorumlar           │
+│        YouTube videosu       │                    │
+│                              │ Bağımsız kaydırma  │
+├──────────────────────────────┤                    │
+│ Video bilgileri              │                    │
+├──────────────────────────────┤                    │
+│ Dikey öneri listesi           │                    │
+└──────────────────────────────┴────────────────────┘
+```
+
+İsteğe bağlı sol panel, videoyu yeniden boyutlandırmadan sayfanın üzerinde açılır.
 
 ## Kurulum
 
-Eklentiyi kullanmak için Node.js veya npm kurmak gerekmez.
+Eklentiyi kullanmak için derleme, Node.js veya npm kurulumu gerekmez.
 
-1. Chrome'da `chrome://extensions`, Edge'de `edge://extensions` adresini aç.
-2. **Geliştirici modu** seçeneğini aç.
-3. **Paketlenmemiş öğe yükle / Load unpacked** düğmesine bas.
-4. Bu projedeki **extension** klasörünü seç. Seçtiğin klasörün doğrudan içinde `manifest.json` bulunmalı.
-5. Açık YouTube sekmeni bir kez yenile ve normal izleme modunda bir video aç.
+1. Depoyu **Code → Download ZIP** ile indirip çıkar veya Git ile klonla.
+2. Chrome'da `chrome://extensions`, Edge'de `edge://extensions` adresini aç.
+3. **Geliştirici modu / Developer mode** seçeneğini etkinleştir.
+4. **Paketlenmemiş öğe yükle / Load unpacked** düğmesinden depodaki **`extension/`** klasörünü seç.
+   Seçtiğin klasörün doğrudan içinde `manifest.json` bulunmalı.
+5. YouTube sekmesini yenile ve normal izleme modunda bir video aç.
+6. Ayarlara kolay erişmek için **YouTube Comments** simgesini araç çubuğuna sabitle.
 
-ZIP paketini kullanıyorsan önce ZIP'i bir klasöre çıkar; 4. adımda `manifest.json` dosyasının bulunduğu klasörü seç.
-
-Kurulum yöntemi için [Chrome'un resmi açıklaması](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
+Sürüm ZIP'i kullanıyorsan arşivi çıkarıp doğrudan `manifest.json` içeren klasörü seç.
+Dosyaları güncelledikten sonra önce eklentiyi, ardından YouTube sekmesini yenile.
+Resmî kurulum açıklamaları: [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-an-unpacked-extension), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
 
 ## Kullanım
 
-Yorum panelinde fare tekerleğiyle veya kaydırma çubuğuyla gezin. Klavyeyle kaydırmak için yorum paneline odaklan. Yorumların sıralama ve yanıt düğmeleri YouTube'un kendi düğmeleridir.
+Tarayıcının araç çubuğundaki eklenti simgesini açarak iki ayarı değiştirebilirsin.
+Eklenti arayüzü Türkçedir.
 
-Tarayıcının eklentiler menüsünden **YouTube Comments** simgesini açarak düzeni kapatıp açabilirsin. Tercih, açık YouTube sekmelerine de uygulanır.
+| Ayar | Varsayılan | Davranış |
+| --- | --- | --- |
+| **Yorumları sağa taşı** | Açık | Yorumları videonun yanına yerleştirir. Kapatınca YouTube'un düzenine döner. |
+| **Soldan açılan öneriler** | Kapalı | Ek sol öneri panelini etkinleştirir. |
 
-Öneriler açıklamanın altında, YouTube'un dikey liste düzeninde görünür. Video boyutuna müdahale edilmez ve ana sayfanın kaydırması kilitlenmez.
+**Yorumları sağa taşı** kapatıldığında sol panel ayarı da kapanır ve değiştirilemez.
+Yorumlar tekrar açıldığında sol panel ayarı kullanılabilir olur; paneli ayrıca açman gerekir.
 
-**Soldan açılan öneriler** varsayılan olarak kapalıdır. Açarsan imleci ekranın sol kenarında 0,3 saniye tutarak aynı yüklenmiş önerileri dikey panelde görebilirsin. Sayfanın neresinde olduğundan bağımsız açılır, kendi içinde kayar ve ana videonun boyutunu değiştirmez. Alttaki öneriler yerinde kalır. Panelden ayrılarak, dışarıya tıklayarak, Escape ile veya kapatma düğmesiyle kapatabilirsin. Sol kenardaki küçük düğme klavyeyle de kullanılabilir.
+Sol paneli kullanmak için:
 
-Sol panel açılınca ve kaydırılınca görünür veya yakındaki videoların eksik başlık, kanal ve küçük resim bilgileri YouTube'un oEmbed adresinden istenir. Aynı anda en fazla iki metadata isteği çalışır; sonuçlar video değişene kadar bellekte tutulur. Panel kapanınca bekleyen metadata istekleri iptal edilir. Bilgi alınamazsa **Yeniden dene** düğmesi görünür.
+1. **Soldan açılan öneriler** ayarını aç.
+2. İmleci ekranın sol kenarında **0,3 saniye** tut veya kenardaki küçük düğmeyi kullan.
+3. Paneli bağımsız kaydır. Listenin sonuna gelince YouTube'dan yeni öneriler istenir.
+4. **×**, **Escape**, panel dışına tıklama veya imleci dışarı taşıma ile kapat.
+   Klavye odağı panelin içindeyse imleci dışarı taşımak paneli kapatmaz.
 
-Sol panelin sonuna gelince YouTube'un kendi devam yükleyicisi yeni önerileri orijinal listeye ekler; aynı kartlar solda da görünür. Orijinal listeden gelen ekleme, silme ve metadata değişiklikleri de sola yansır. Orijinal liste YouTube'un kendi kaydırma ve yükleme davranışını kullanır. Kartlarda YouTube'un sağladığı başlık, kanal, izlenme sayısı, yayın zamanı, süre ve rozetler gösterilir; eksik izlenme veya tarih bilgisi üretilmez. Devam isteği sürerken sol paneli kapatırsan yeni kartlar orijinal listeye eklenmeye devam eder ve tekrar açınca solda görünür.
+Yeni öneriler orijinal listeye eklenir ve sol panelde de görünür.
+YouTube'un yaptığı ekleme, silme ve metadata değişiklikleri de sola yansır.
+Görünür veya yakındaki kartların eksik başlık, kanal ve küçük resim bilgileri yüklenir;
+aynı anda en fazla iki metadata isteği çalışır. Sonuçlar mevcut video boyunca bellekte tutulur.
+Yükleme başarısız olursa **Yeniden dene** düğmesini kullanabilirsin.
 
-En az 1100 CSS piksel genişliğinde ve YouTube'un iki sütun gösterdiği pencereler hedeflenir. Sinema modu, tam ekran ve dar pencerelerde eklenti öğeleri eski yerlerine koyar. Normal düzene ve geniş pencereye dönünce yeniden etkinleşir. Shorts ve mobil YouTube kapsam dışındadır. Oynatma listesi ve canlı sohbet yerinde kalır; sağ sütunda ek alan kaplayabilirler.
+## Uyumluluk
+
+- Masaüstü `https://www.youtube.com/watch` sayfaları, iki sütunlu düzen ve en az **1100 CSS piksel** pencere genişliği hedeflenir.
+- Sinema modunda, tam ekranda ve dar düzende YouTube'un orijinal yerleşimi kullanılır.
+- Shorts ve mobil YouTube destek kapsamı dışındadır.
+- Oynatma listesi ve canlı sohbet kendi konumlarında kalır; sağ sütunda alan kaplayabilir.
+- YouTube farklı düzenler sunabilir. Gerekli öğeler bulunamazsa orijinal yerleşim korunur.
 
 ## Gizlilik ve izinler
 
-Eklenti yalnızca `https://www.youtube.com/*` üzerinde çalışır. Tek ek izin `storage`: görünüm tercihlerini cihazda saklamak içindir. Eklentinin kendi sunucusu, analitik sistemi veya API anahtarı yoktur. Sol panel, eksik video bilgilerini yalnızca video kimliğini kullanarak doğrudan YouTube'un oEmbed adresinden, çerez göndermeden ister. Sayfadaki veya YouTube yanıtındaki küçük resimler tarayıcıda yüklenir. Yanıtlar mevcut video boyunca bellekte tutulur, HTML olarak çalıştırılmaz. YouTube'un kendi sayfa istekleri devam eder.
+Manifestteki tek izin **`storage`** olup görünüm tercihlerini cihazda saklamak için kullanılır.
+İçerik betikleri `https://www.youtube.com/*` üzerinde çalışır.
 
-Yeni öneriler YouTube'un mevcut sayfa bileşeni ve oturumuyla yüklenir. Eklenti kimlik doğrulama bilgilerini veya devam tokenlarını çıkarmaz. Sayfa bağlamında çalışan küçük köprü yalnızca etkin video sayfasındaki öneri listesi için kartları hazırlama ve devam yükleme işlemlerini kabul eder.
+- Eklentinin kendi sunucusu, analitik sistemi, uzaktan yüklenen kodu veya API anahtarı yoktur.
+- Eksik temel video bilgileri yalnızca video kimliğiyle, çerez gönderilmeden doğrudan
+  YouTube'un oEmbed adresinden istenir. Küçük resimler sayfadan veya YouTube'un yanıtından yüklenir.
+- Metadata yanıtları mevcut video boyunca bellekte tutulur ve HTML olarak çalıştırılmadan gösterilir.
+- Yeni öneriler YouTube'un mevcut sayfa bileşenleri ve oturumuyla yüklenir.
+  Eklenti kimlik doğrulama bilgilerini veya devam tokenlarını çıkarmaz.
+- Panel kapanınca bekleyen metadata istekleri iptal edilir. YouTube'un devam isteği
+  tamamlanıp panel kapalıyken de orijinal listeyi güncelleyebilir.
 
-## Geliştirme ve doğrulama
+## Geliştirme
 
-Çalışma zamanı bağımlılığı ve derleme adımı yoktur. `extension/` doğrudan yüklenebilir.
+**Node.js 22 veya üzeri** ile depo kökünde şu komutları çalıştır:
 
-```powershell
-npm.cmd ci
-npm.cmd run check
-npm.cmd test
+```sh
+npm ci
+npm run check
+npm test
 ```
 
-`jsdom` yalnızca otomatik DOM testlerinde kullanılır. Testler; öğe kimliğinin ve olay dinleyicilerinin korunmasını, geri yükleme sırasını, tercihleri, video / sayfa geçişlerini, geç yüklenen yorumları, yeniden oluşturulan YouTube öğelerini, ekran modlarını, doğal kaydırmayı, popup tercih kaydını, yerinde kalan filtreleri, iç içe öneri kapsayıcılarını, video boyutunun korunmasını, iki panelde ortak öneri yüklemesini ve hata durumlarını kontrol eder.
+PowerShell `npm.ps1` dosyasını engelliyorsa Windows'ta `npm.cmd` kullan.
+`npm run check`, sözdizimini ve **dosya başına 200 satır / JavaScript fonksiyonu başına 15 satır** sınırını denetler.
+GitHub Actions iş akışı, kontrolleri ve testleri Windows ve Linux üzerinde çalıştıracak şekilde yapılandırılmıştır.
 
-`npm run check`, JavaScript sözdizimiyle birlikte dosyaların en fazla 200, fonksiyonların en fazla 15 fiziksel satır olmasını denetler. Modüller `extension/content/`, stiller `extension/styles/`, ortak test yardımcıları `tests/helpers/` içindedir. Bağımlılık değişikliğinden sonra kilit dosyasını `npm run format:lock` ile biçimlendir.
+Yerel tarayıcı önizlemesi için:
 
-DOM testleri tek başına video oynatmasını, tarayıcı yerleşimini veya yorumların devamını yükleme davranışını doğrulamaz. YouTube farklı hesaplara farklı DOM yapıları sunabilir; bulunamayan veya tek sütunlu yapılarda eklenti düzeni değiştirmez.
+```sh
+npm run preview
+```
 
-İsteğe bağlı görsel test sayfasını başlatmak için `node tests/preview-server.cjs` çalıştırıp kendi tarayıcında `http://127.0.0.1:4317/watch?v=fixture` adresini açabilirsin. Bu, eklentinin gerçek JS/CSS dosyalarını kullanan yapay bir sayfadır; canlı YouTube testi yerine geçmez. Sunucu yalnızca yerel bilgisayara bağlanır ve eklenti paketine dahil edilmez.
+`http://127.0.0.1:4317/watch?v=fixture` adresini aç.
+Önizleme, eklentinin dosyalarını taklit YouTube bileşenleri ve yerel verilerle çalıştırır.
+DOM testleri ve bu önizleme, canlı YouTube üzerinde yapılan kontrolün yerini tutmaz.
 
-Gerçek tarayıcıda kontrol edilecekler:
+```text
+extension/   Yüklenebilir eklenti, stiller, ayar penceresi ve simge
+tests/       DOM testleri, örnek sayfalar ve önizleme sunucusu
+scripts/     Sözdizimi, boyut ve kilit dosyası araçları
+.github/     CI iş akışı ve issue/PR şablonları
+docs/        Yayınlama yönergeleri ve logo notları
+```
 
-- Video oynarken sağ yorum panelini kaydır: video görünür kalsın; alt sınıra gelince ana sayfa kaymasın.
-- Birkaç ekran yorum kaydır: sonraki yorumlar yüklensin; sıralama ve yanıtları açma çalışsın.
-- Yorumları kapalı bir video ve uzun yanıt zincirleri içeren bir video aç.
-- Öneriden başka videoya geç, geri / ileri git: yorumlar güncellensin, panel çoğalmasın.
-- Popup ile kapat: yorumlar ve öneriler eski konumlarına dönsün.
-- Sinema modu, tam ekran, pencere boyutu, açık / koyu tema ve oynatma listesi ile kontrol et.
-- Sol listenin sonundan yeni öneriler yükle, orijinal listede de göründüğünü kontrol et. Orijinalden yüklenen/silinen kartları ve değişen izlenme bilgilerini solda kontrol et; ana video ölçüsü değişmesin.
+## Katkıda bulunma
 
-Chrome içerik betikleri için [resmi başvuru](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts).
+Hata bildirimleri, uyumluluk düzeltmeleri ve dokümantasyon katkıları kabul edilir.
+Yerleşim sorunlarında tarayıcı sürümünü, pencere boyutunu ve sorunu tekrarlama adımlarını paylaş.
+Geliştirme kuralları ve elle yapılacak kontroller için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını incele.
 
-## Lisans ve yayınlama
+GitHub'da yayınlama ve sürüm paketi hazırlama adımları [docs/publishing.md](docs/publishing.md) dosyasındadır.
 
-Proje [MIT lisansıyla](LICENSE) sunulur. YouTube veya Google ile bağlantılı değildir.
-GitHub'a gönderme ve sürüm paketi hazırlama adımları [yayınlama belgesinde](docs/publishing.md) bulunur.
+## Lisans
+
+Proje [MIT lisansıyla](LICENSE) sunulur.
+YouTube Comments bağımsız bir projedir; YouTube veya Google ile bağlantılı değildir.

@@ -1,87 +1,117 @@
 # YouTube Comments
 
-<img src="extension/icons/yt-comments.png" alt="YouTube Comments logo" width="128" height="128">
+<p align="center">
+  <img src="extension/icons/yt-comments.png" alt="YouTube Comments logo" width="160">
+</p>
 
-Watch a YouTube video and read its comments side by side.
-A small Manifest V3 extension for desktop Chrome and Edge.
+**Watch a YouTube video and read its comments side by side.**
 
-[Türkçe](README.tr.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+YouTube Comments is an open-source browser extension for desktop Chrome and Edge.
+It moves YouTube's existing comments into an independently scrolling right panel,
+so you can read the conversation while watching the video.
+
+**Chrome & Edge · Manifest V3 · MIT License**
+
+[Türkçe](README.tr.md) · [Installation](#installation) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## Features
 
-- Move native comments into an independently scrolling right sidebar.
-- Move recommendations below the video.
-- Keep recommendations in their native vertical list and scroll the page normally.
-- Optionally open a vertical recommendation drawer by holding the pointer at the left edge for 0.3 seconds.
-- Restore the original layout with a toggle, or automatically in theater mode,
-  fullscreen, and narrow windows.
-- Keep preferences locally; no account, API key, or extension server is needed.
+| Feature | What it does |
+| --- | --- |
+| Comments beside the video | Read and scroll native YouTube comments in a right panel. |
+| Original player dimensions | Keep YouTube's player size and controls. |
+| Vertical recommendations | Browse recommendations below the video using normal page scrolling. |
+| Optional left drawer | Hold the pointer at the left edge for **0.3 seconds** to open recommendations. |
+| Shared recommendation list | New recommendations and native list changes appear in both views. |
+| Video details | Show channel names, view counts, publication text, duration and badges supplied by YouTube. |
+| Local preferences | Save panel settings on the device. No extension account or API key is needed. |
 
+Comments retain YouTube's sorting and reply controls. The original layout is restored
+when the extension is disabled, or when entering theater mode, fullscreen or a narrow layout.
+
+## Layout
+
+```text
+┌──────────────────────────────┬────────────────────┐
+│                              │ Comments           │
+│         YouTube video        │                    │
+│                              │ Independent scroll │
+├──────────────────────────────┤                    │
+│ Video information            │                    │
+├──────────────────────────────┤                    │
+│ Vertical recommendations     │                    │
+└──────────────────────────────┴────────────────────┘
+```
+
+The optional left drawer overlays the page without resizing the video.
+
+## Installation
+
+No build step, Node.js or npm is required to use the extension.
+
+1. Download this repository with **Code → Download ZIP** and extract it, or clone it.
+2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
+3. Enable **Developer mode** and select **Load unpacked**.
+4. Select the repository's **`extension/`** folder, which directly contains `manifest.json`.
+5. Refresh your YouTube tab and open a video in normal viewing mode.
+6. Pin **YouTube Comments** to the browser toolbar for quick access to its settings.
+
+For a release ZIP, extract it and select the directory that directly contains `manifest.json`.
+After updating the extension files, reload the extension and refresh YouTube.
+Official installation instructions: [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-an-unpacked-extension), [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading).
+
+## Usage
+
+Open the extension's toolbar icon to configure its two settings.
 The extension interface is currently in Turkish.
 
-## Install
+| Setting | Default | Behavior |
+| --- | --- | --- |
+| **Yorumları sağa taşı** | On | Place comments beside the video. Turn off to restore YouTube's layout. |
+| **Soldan açılan öneriler** | Off | Enable the additional left recommendation drawer. |
 
-No build step or Node.js installation is required to use the extension.
+Turning off **Yorumları sağa taşı** also turns off and disables the left drawer setting.
+Turn comments back on to make the drawer setting available again; the drawer stays off until you enable it.
 
-1. Download or clone this repository and locate its `extension/` folder.
-2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
-3. Enable **Developer mode** and click **Load unpacked**.
-4. Select the `extension/` folder containing `manifest.json`.
-5. Refresh any existing YouTube tabs and open a video in normal viewing mode.
+To use the left drawer:
 
-If you downloaded a release ZIP, extract it first and select the extracted folder
-that directly contains `manifest.json`.
+1. Enable **Soldan açılan öneriler**.
+2. Hold the pointer at the left edge for **0.3 seconds**, or activate the small edge button.
+3. Scroll the drawer independently. Reaching its end asks YouTube to load more recommendations.
+4. Close it with **×**, **Escape**, an outside click or by moving the pointer outside the drawer.
+   Keyboard focus inside the drawer keeps it open when the pointer leaves.
 
-Open **YouTube Comments** in the browser toolbar to configure the panels:
-
-| Setting | Behavior |
-| --- | --- |
-| **Yorumları sağa taşı** | Move comments to the right; recommendations stay in a vertical list below the video. |
-| **Soldan açılan öneriler** | Adds a fixed left drawer showing the same loaded recommendations vertically. Off by default. |
-
-Hold the pointer at the left edge for 0.3 seconds to open the optional drawer, regardless
-of page scroll. It scrolls independently and overlays the page without resizing the player.
-Move outside the drawer, click outside it, press Escape, or use its close button to dismiss it.
-Its small edge button also supports keyboard access. The original recommendations remain below the video.
-
-On opening and scrolling the drawer, missing titles, channel names, and thumbnails for
-visible or nearby videos are requested from YouTube's oEmbed endpoint. Up to two requests
-run at once, results are cached until leaving the video, and closing the drawer cancels
-pending metadata requests. A retry button appears when information cannot be retrieved.
-
-Reaching the drawer's end asks YouTube's native continuation renderer for more recommendations.
-New items are added to the original list and mirrored into the drawer. Updates, removals and
-metadata changes made by YouTube also appear in the drawer. The original list retains YouTube's
-native scrolling and loading behavior. Titles, channel names, view counts, publication text,
-duration and badges are shown when provided by YouTube. No view counts or dates are invented.
-
-The extension does not override the player size or lock the page's scrolling.
+New recommendations are added to the original list and reflected in the drawer.
+Native additions, removals and metadata changes also update the drawer.
+Missing titles, channel names and thumbnails are fetched for visible or nearby cards;
+up to two metadata requests run at once. Results are cached for the current video.
+If loading fails, use **Yeniden dene** to retry.
 
 ## Compatibility
 
-The extension targets `https://www.youtube.com/watch` in a two-column layout at
-window widths of at least 1100 CSS pixels. Shorts and mobile YouTube are not supported.
-Playlists and live chat retain their native positions and may occupy sidebar space.
+- Desktop `https://www.youtube.com/watch` pages with two columns and a window at least **1100 CSS pixels** wide.
+- Theater mode, fullscreen and narrow layouts automatically use YouTube's original layout.
+- Shorts and mobile YouTube are outside the supported scope.
+- Playlists and live chat retain their native positions and may occupy sidebar space.
+- YouTube can serve different layouts. Missing required elements leave the native layout in place.
 
-YouTube changes its markup and runs layout experiments. Some accounts or layouts
-may behave differently. If required elements cannot be found, the extension leaves
-the native layout in place.
+## Privacy and permissions
 
-## Privacy
+The only declared permission is **`storage`**, used for local preferences.
+Content scripts run on `https://www.youtube.com/*`.
 
-The extension runs only on `https://www.youtube.com/*`. Its only additional
-permission is `storage`, used for local preferences. It has no extension server, analytics,
-or remote code. The optional drawer requests missing video metadata directly from YouTube's
-oEmbed endpoint without cookies or API keys, using only the video ID. Thumbnails from the page
-or YouTube's response load directly in the browser. Metadata responses are kept in memory for
-the current video and are never executed as HTML. YouTube's own requests continue as usual.
-Native continuation requests use YouTube's existing page components and session; the extension
-does not extract authentication credentials or continuation tokens. The small MAIN-world bridge
-is restricted to the active watch page's recommendation list and hydrate/continue operations.
+- No extension server, analytics, remote code or API key.
+- Missing basic video metadata is requested directly from YouTube's oEmbed endpoint,
+  without cookies, using the video ID. Thumbnails load from the page or YouTube's response.
+- Metadata responses remain in memory for the current video and are rendered as text, never as HTML.
+- Native recommendation loading uses YouTube's existing page components and session.
+  The extension does not extract authentication credentials or continuation tokens.
+- Closing the drawer cancels pending metadata requests. Native continuation requests
+  can finish and update the original list after the drawer closes.
 
 ## Development
 
-Use Node.js 22 or newer:
+Use **Node.js 22 or newer**. Run these commands from the repository root:
 
 ```sh
 npm ci
@@ -89,24 +119,37 @@ npm run check
 npm test
 ```
 
-On Windows, `npm.cmd` can be used if PowerShell blocks `npm.ps1`.
-The optional `npm run preview` command starts a synthetic local layout fixture.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for manual browser checks.
+On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
+`npm run check` validates syntax and enforces **200 lines per file** and **15 lines per JavaScript function**.
+The GitHub Actions workflow is configured to run checks and tests on Windows and Linux.
 
-```text
-extension/   Loadable extension: manifest, content script, styles, popup
-tests/       DOM tests and a local browser fixture
-scripts/     Syntax/size checks and dependency lockfile formatting
-.github/     CI workflow and issue/pull request templates
-docs/        Publishing and release instructions
+For a synthetic browser preview:
+
+```sh
+npm run preview
 ```
 
-DOM tests cover native node preservation, settings, navigation, restoration,
-filter preservation, native scrolling, and shared recommendation loading. They do not replace testing on real YouTube.
-`npm run check` also enforces a 200-line file limit and a 15-line function limit.
+Open `http://127.0.0.1:4317/watch?v=fixture`.
+The preview uses the extension's files with simulated YouTube components and local data.
+DOM tests and this preview do not replace testing on live YouTube.
 
-For publishing and release packaging, see [docs/publishing.md](docs/publishing.md).
+```text
+extension/   Loadable extension, styles, popup and icon
+tests/       DOM tests, fixtures and preview server
+scripts/     Syntax, size and lockfile utilities
+.github/     CI workflow and issue/PR templates
+docs/        Publishing instructions and logo notes
+```
+
+## Contributing
+
+Bug reports, compatibility fixes and documentation improvements are welcome.
+For a layout issue, include the browser version, window size and steps to reproduce it.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development rules and manual checks.
+
+For publishing the repository or packaging a release, see [docs/publishing.md](docs/publishing.md).
 
 ## License
 
-[MIT](LICENSE). This is an independent project and is not affiliated with YouTube or Google.
+Released under the [MIT License](LICENSE).
+YouTube Comments is an independent project and is not affiliated with YouTube or Google.

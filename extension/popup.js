@@ -3,6 +3,16 @@
 const toggle = document.querySelector("#enabled");
 const status = document.querySelector("#status");
 const leftToggle = document.querySelector("#left-recommendations");
+const leftHint = document.querySelector("#left-hint");
+let saving = false;
+
+function updateControls() {
+  toggle.disabled = saving;
+  leftToggle.disabled = saving || !toggle.checked;
+  leftHint.textContent = toggle.checked
+    ? "İmleci ekranın sol kenarında 0,3 saniye tutarak önerileri aç."
+    : "Bu seçeneği kullanmak için önce “Yorumları sağa taşı” ayarını aç.";
+}
 
 function describeStatus(response) {
   if (response.active) return "Hazır. Yorumları sağdaki panelde okuyabilirsin.";
@@ -25,26 +35,36 @@ async function refreshStatus() {
   }
 }
 
-async function saveSetting(control, values, onSuccess, onFailure) {
-  control.disabled = true;
+async function saveSetting(values, onSuccess, onFailure) {
+  saving = true;
+  updateControls();
   try {
     await chrome.storage.local.set(values);
     onSuccess();
   } catch {
     onFailure();
   } finally {
-    control.disabled = false;
+    saving = false;
+    updateControls();
   }
 }
 
 function toggleSaveFailed() {
-  toggle.checked = !toggle.checked;
+  toggle.checked = toggle.dataset.saved === "true";
+  leftToggle.checked = leftToggle.dataset.saved === "true";
   status.textContent = "Ayar kaydedilemedi. Tekrar deneyebilirsin.";
 }
 
 function toggleChanged() {
-  saveSetting(toggle, { enabled: toggle.checked },
-    () => window.setTimeout(refreshStatus, 250), toggleSaveFailed);
+  if (!toggle.checked) leftToggle.checked = false;
+  saveSetting({ enabled: toggle.checked, leftRecommendations: leftToggle.checked },
+    toggleSaved, toggleSaveFailed);
+}
+
+function toggleSaved() {
+  toggle.dataset.saved = String(toggle.checked);
+  leftSaved();
+  window.setTimeout(refreshStatus, 250);
 }
 
 function leftSaved() {
@@ -57,15 +77,19 @@ function leftSaveFailed() {
 }
 
 function leftChanged() {
-  saveSetting(leftToggle, { leftRecommendations: leftToggle.checked }, leftSaved, leftSaveFailed);
+  if (!toggle.checked) {
+    leftToggle.checked = false;
+    return;
+  }
+  saveSetting({ leftRecommendations: leftToggle.checked }, leftSaved, leftSaveFailed);
 }
 
 function loadSettings(settings) {
   toggle.checked = settings.enabled !== false;
-  toggle.disabled = false;
-  leftToggle.checked = settings.leftRecommendations === true;
-  leftToggle.disabled = false;
+  toggle.dataset.saved = String(toggle.checked);
+  leftToggle.checked = toggle.checked && settings.leftRecommendations === true;
   leftSaved();
+  updateControls();
   refreshStatus();
 }
 
