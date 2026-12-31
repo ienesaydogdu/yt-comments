@@ -4,9 +4,9 @@
   const app = globalThis["yt-comments"];
 
   function createScroll(comments) {
-    const scroll = app.element("div", {
+    const scroll = app.localElement("div", {
       class: "yt-comments-scroll", tabindex: "0", role: "region",
-      "aria-label": "Yorumlar — bağımsız kaydırılabilir alan"
+      "data-yt-comments-label": "commentsRegion"
     });
     scroll.append(comments);
     return scroll;
@@ -15,14 +15,14 @@
   function createRecommendations(related) {
     const recommendations = app.element("section", { id: "yt-comments-recommendations" });
     const header = app.element("div", { class: "yt-comments-recommendations-header" });
-    header.append(app.element("h2", {}, "Önerilen videolar"));
+    header.append(app.localElement("h2", {}, "recommendationsLabel"));
     recommendations.append(header, related);
     return { recommendations };
   }
 
   app.createPanels = function createPanels(comments, related) {
-    const panel = app.element("section", {
-      id: "yt-comments-panel", "aria-label": "YouTube Comments yorum paneli"
+    const panel = app.localElement("section", {
+      id: "yt-comments-panel", "data-yt-comments-label": "commentsPanel"
     });
     const scroll = createScroll(comments);
     panel.append(scroll);

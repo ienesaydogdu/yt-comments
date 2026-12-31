@@ -12,12 +12,14 @@
     const pending = drawer.metadata.jobs.size > 0 || drawer.continuation.pending;
     const failed = drawer.continuation.failed || [...drawer.items.values()].some((view) => view.data.missing && drawer.metadata.cache.has(view.data.key));
     drawer.loading.hidden = !pending && !failed;
-    drawer.message.textContent = pending ? "Video bilgileri yükleniyor…" : failed ? "Bazı video bilgileri alınamadı." : "";
-    if (drawer.continuation.pending) drawer.message.textContent = "Öneriler yükleniyor…";
-    else if (drawer.continuation.failed) drawer.message.textContent = "Yeni öneriler yüklenemedi.";
+    drawer.message.textContent = pending ? app.t("loadingVideo") : failed ? app.t("failedVideo") : "";
+    if (drawer.continuation.pending) drawer.message.textContent = app.t("loadingRecommendations");
+    else if (drawer.continuation.failed) drawer.message.textContent = app.t("failedRecommendations");
     drawer.retry.hidden = !failed;
     drawer.retry.disabled = pending;
   }
+
+  app.updateLeftStatus = updateStatus;
 
   function loadVisible(drawer) {
     drawer.metadata.frame = null;
@@ -47,7 +49,7 @@
   function createStatus(drawer) {
     drawer.loading = app.element("div", { class: "yt-comments-left-loading", hidden: "" });
     drawer.message = app.element("span", { role: "status" });
-    drawer.retry = app.element("button", { type: "button", hidden: "" }, "Yeniden dene");
+    drawer.retry = app.localElement("button", { type: "button", hidden: "" }, "retry");
     drawer.retry.addEventListener("click", () => retryMissing(drawer));
     drawer.loading.append(drawer.message, drawer.retry);
     drawer.panel.append(drawer.loading);

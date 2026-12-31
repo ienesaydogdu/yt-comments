@@ -24,6 +24,7 @@ so you can read the conversation while watching the video.
 | Optional left drawer | Hold the pointer at the left edge for **0.3 seconds** to open recommendations. |
 | Shared recommendation list | New recommendations and native list changes appear in both views. |
 | Video details | Show channel names, view counts, publication text, duration and badges supplied by YouTube. |
+| Turkish and English | Follow the browser language automatically or choose a language in the popup. |
 | Local preferences | Save panel settings on the device. No extension account or API key is needed. |
 
 Comments retain YouTube's sorting and reply controls. The original layout is restored
@@ -62,20 +63,22 @@ Official installation instructions: [Chrome](https://developer.chrome.com/docs/e
 
 ## Usage
 
-Open the extension's toolbar icon to configure its two settings.
-The extension interface is currently in Turkish.
+Open the extension's toolbar icon to configure its settings.
+Automatic language uses Turkish for a Turkish browser and English for other browser languages.
+Choose **Türkçe** or **English** to override it. The preference is saved locally and updates open panels.
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
-| **Yorumları sağa taşı** | On | Place comments beside the video. Turn off to restore YouTube's layout. |
-| **Soldan açılan öneriler** | Off | Enable the additional left recommendation drawer. |
+| **Language** | Automatic | Use the browser language or choose Turkish or English. |
+| **Move comments to the right** | On | Place comments beside the video. Turn off to restore YouTube's layout. |
+| **Left recommendations drawer** | Off | Enable the additional left recommendation drawer. |
 
-Turning off **Yorumları sağa taşı** also turns off and disables the left drawer setting.
+Turning off **Move comments to the right** also turns off and disables the left drawer setting.
 Turn comments back on to make the drawer setting available again; the drawer stays off until you enable it.
 
 To use the left drawer:
 
-1. Enable **Soldan açılan öneriler**.
+1. Enable **Left recommendations drawer**.
 2. Hold the pointer at the left edge for **0.3 seconds**, or activate the small edge button.
 3. Scroll the drawer independently. Reaching its end asks YouTube to load more recommendations.
 4. Close it with **×**, **Escape**, an outside click or by moving the pointer outside the drawer.
@@ -85,7 +88,7 @@ New recommendations are added to the original list and reflected in the drawer.
 Native additions, removals and metadata changes also update the drawer.
 Missing titles, channel names and thumbnails are fetched for visible or nearby cards;
 up to two metadata requests run at once. Results are cached for the current video.
-If loading fails, use **Yeniden dene** to retry.
+If loading fails, use **Try again** to retry.
 
 ## Compatibility
 

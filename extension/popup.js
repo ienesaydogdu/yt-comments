@@ -4,34 +4,45 @@ const toggle = document.querySelector("#enabled");
 const status = document.querySelector("#status");
 const leftToggle = document.querySelector("#left-recommendations");
 const leftHint = document.querySelector("#left-hint");
+const languageSelect = document.querySelector("#language");
+const locale = globalThis["yt-comments-i18n"];
 let saving = false;
+
+function setStatus(key) {
+  locale.bind(status, key);
+}
+
+function renderLanguage() {
+  locale.setLanguage(languageSelect.value);
+  languageSelect.value = locale.preference;
+  languageSelect.dataset.saved = locale.preference;
+  document.documentElement.lang = locale.language;
+  locale.translate(document);
+}
 
 function updateControls() {
   toggle.disabled = saving;
   leftToggle.disabled = saving || !toggle.checked;
-  leftHint.textContent = toggle.checked
-    ? "İmleci ekranın sol kenarında 0,3 saniye tutarak önerileri aç."
-    : "Bu seçeneği kullanmak için önce “Yorumları sağa taşı” ayarını aç.";
+  languageSelect.disabled = saving;
+  locale.bind(leftHint, toggle.checked ? "drawerHint" : "drawerRequiresComments");
 }
 
 function describeStatus(response) {
-  if (response.active) return "Hazır. Yorumları sağdaki panelde okuyabilirsin.";
-  return response.watchPage
-    ? "Normal izleme moduna geç ve pencereyi genişlet. Yorumlar yüklenince panel açılır."
-    : "Bir YouTube videosu aç; panel otomatik yerleşsin.";
+  if (response.active) return "statusActive";
+  return response.watchPage ? "statusWaiting" : "statusOpenVideo";
 }
 
 async function refreshStatus() {
   if (!toggle.checked) {
-    status.textContent = "Kapalı. YouTube kendi düzenini kullanıyor.";
+    setStatus("statusOff");
     return;
   }
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const response = await chrome.tabs.sendMessage(tab.id, { type: "yt-comments:status" });
-    status.textContent = describeStatus(response);
+    setStatus(describeStatus(response));
   } catch {
-    status.textContent = "YouTube’da bir video aç. Sekme önceden açıksa sayfayı bir kez yenile.";
+    setStatus("statusRefresh");
   }
 }
 
@@ -52,7 +63,7 @@ async function saveSetting(values, onSuccess, onFailure) {
 function toggleSaveFailed() {
   toggle.checked = toggle.dataset.saved === "true";
   leftToggle.checked = leftToggle.dataset.saved === "true";
-  status.textContent = "Ayar kaydedilemedi. Tekrar deneyebilirsin.";
+  setStatus("statusSaveFailed");
 }
 
 function toggleChanged() {
@@ -73,7 +84,7 @@ function leftSaved() {
 
 function leftSaveFailed() {
   leftToggle.checked = leftToggle.dataset.saved === "true";
-  status.textContent = "Ayar kaydedilemedi. Tekrar deneyebilirsin.";
+  setStatus("statusSaveFailed");
 }
 
 function leftChanged() {
@@ -85,6 +96,8 @@ function leftChanged() {
 }
 
 function loadSettings(settings) {
+  languageSelect.value = ["en", "tr"].includes(settings.language) ? settings.language : "auto";
+  renderLanguage();
   toggle.checked = settings.enabled !== false;
   toggle.dataset.saved = String(toggle.checked);
   leftToggle.checked = toggle.checked && settings.leftRecommendations === true;
@@ -94,10 +107,21 @@ function loadSettings(settings) {
 }
 
 function loadFailed() {
-  status.textContent = "Ayarlar okunamadı. Eklentiyi yeniden açmayı dene.";
+  setStatus("statusLoadFailed");
 }
 
+function languageSaveFailed() {
+  languageSelect.value = languageSelect.dataset.saved;
+  setStatus("statusSaveFailed");
+}
+
+function languageChanged() {
+  saveSetting({ language: languageSelect.value }, renderLanguage, languageSaveFailed);
+}
+
+renderLanguage();
 toggle.addEventListener("change", toggleChanged);
 leftToggle.addEventListener("change", leftChanged);
-chrome.storage.local.get({ enabled: true, leftRecommendations: false })
+languageSelect.addEventListener("change", languageChanged);
+chrome.storage.local.get({ enabled: true, leftRecommendations: false, language: "auto" })
   .then(loadSettings).catch(loadFailed);

@@ -6,7 +6,7 @@ const { setupPopup } = require("./helpers/popup.cjs");
 test("popup omits the retired layout selector even with an old saved preference", async (t) => {
   const s = await setupPopup(t, { recommendationLayout: "horizontal", enabled: false });
   assert.equal(s.q("#recommendation-layout"), null);
-  assert.equal(s.q("select"), null);
+  assert.equal(s.q("select").id, "language");
   assert.equal(s.q("#enabled").checked, false);
   assert.equal(s.q("#left-recommendations").disabled, true);
 });

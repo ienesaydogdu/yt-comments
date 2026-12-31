@@ -15,6 +15,7 @@ function writeSettings(state, values) {
 
 function createChrome(state) {
   return {
+    i18n: { getUILanguage: () => state.uiLanguage ?? "tr-TR" },
     storage: {
       local: {
         get: async () => readSettings(state),

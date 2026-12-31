@@ -6,6 +6,10 @@ header { display: flex; gap: 12px; align-items: center; margin-bottom: 24px; }
 h1 { font-size: 22px; margin: 0 0 3px; letter-spacing: -0.6px; }
 header p { margin: 0; font-size: 12px; color: #68726b; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.language-setting { margin-bottom: 18px; }
+select { max-width: 180px; padding: 7px; border: 1px solid #b8c0bb; border-radius: 7px; background: #fff; color: #222923; font: inherit; font-size: 12px; }
+select:focus-visible { outline: 2px solid #287b51; outline-offset: 3px; }
+select:disabled { opacity: .5; }
 input { appearance: none; width: 38px; height: 22px; flex: 0 0 auto; border-radius: 20px; background: #b8c0bb; position: relative; cursor: pointer; margin: 0; }
 input::after { content: ""; position: absolute; top: 3px; left: 3px; height: 16px; width: 16px; border-radius: 50%; background: white; transition: transform 150ms; }
 input:checked { background: #287b51; }
@@ -33,6 +37,7 @@ footer { border-top: 1px solid #e2e7e3; padding-top: 14px; margin-top: 20px; fon
 footer p { margin: 12px 0 0; }
 @media (prefers-color-scheme: dark) {
   :root { background: #171d19; color: #edf2ee; }
+  select { background: #2a342d; color: #edf2ee; border-color: #68726b; }
   header p, #status, .hint, footer { color: #a0b0a5; }
   .comments { background: #243e2e; color: #a1d6b5; }
   .footer-links a:focus-visible { outline-color: #a1d6b5; }

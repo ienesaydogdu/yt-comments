@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "YouTube Comments",
   "version": "0.2.1",
-  "description": "YouTube yorumlarını videonun sağına, önerilen videoları aşağıya taşır. İzlerken yorumları bağımsız kaydırın.",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
   "permissions": ["storage"],
   "icons": { "128": "icons/yt-comments.png" },
   "action": {
@@ -13,7 +14,8 @@
   "content_scripts": [{
     "matches": ["https://www.youtube.com/*"],
     "js": [
-      "content/state.js", "content/dom.js", "content/recommendations.js",
+      "locales/messages.js", "locales/i18n.js",
+      "content/state.js", "content/dom.js", "content/localization.js", "content/recommendations.js",
       "content/panels.js", "content/left-details.js", "content/left-data.js", "content/left-list.js", "content/left-fetch.js",
       "content/left-continuation.js",
       "content/left-load.js", "content/left-panel.js", "content/left-events.js",

@@ -28,6 +28,7 @@ function createState(options) {
   return {
     settings: { enabled: options.enabled ?? true, leftRecommendations: options.leftRecommendations ?? false,
       ...options.storedSettings },
+    uiLanguage: options.uiLanguage ?? "tr-TR",
     wide: true, columns: true, changes: [], messages: [], storageFails: options.storageFails ?? false
   };
 }

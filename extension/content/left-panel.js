@@ -6,19 +6,19 @@
 
   function createHeader(panel) {
     const header = app.element("div", { class: "yt-comments-left-header" });
-    const title = app.element("h2", { id: "yt-comments-left-title" }, "Önerilen videolar");
-    const close = app.element("button", { type: "button", "aria-label": "Önerileri kapat" }, "×");
+    const title = app.localElement("h2", { id: "yt-comments-left-title" }, "recommendationsLabel");
+    const close = app.localElement("button", { type: "button", "data-yt-comments-label": "closeRecommendations" }, null, "×");
     close.addEventListener("click", () => app.closeLeftDrawer(true));
     header.append(title, close);
     panel.append(header);
   }
 
   function createContent(panel) {
-    const scroll = app.element("div", {
-      class: "yt-comments-left-scroll", role: "region", tabindex: "0", "aria-label": "Önerilen videolar listesi"
+    const scroll = app.localElement("div", {
+      class: "yt-comments-left-scroll", role: "region", tabindex: "0", "data-yt-comments-label": "recommendationsRegion"
     });
     const list = app.element("ul", { class: "yt-comments-left-list" });
-    const empty = app.element("p", { class: "yt-comments-left-empty" }, "Öneriler yüklenince burada görünecek.");
+    const empty = app.localElement("p", { class: "yt-comments-left-empty" }, "emptyRecommendations");
     scroll.append(empty, list);
     panel.append(scroll);
     return { scroll, list, empty };
@@ -28,10 +28,10 @@
     const panel = app.element("aside", {
       id: "yt-comments-left-panel", "aria-labelledby": "yt-comments-left-title", "aria-hidden": "true", inert: ""
     });
-    const edge = app.element("button", {
-      id: "yt-comments-left-edge", type: "button", "aria-label": "Önerilen videoları aç",
-      "aria-controls": "yt-comments-left-panel", "aria-expanded": "false", title: "Önerilen videolar"
-    }, "›");
+    const edge = app.localElement("button", {
+      id: "yt-comments-left-edge", type: "button", "data-yt-comments-label": "openRecommendations",
+      "aria-controls": "yt-comments-left-panel", "aria-expanded": "false", "data-yt-comments-title": "recommendationsLabel"
+    }, null, "›");
     createHeader(panel);
     const content = createContent(panel);
     edge.addEventListener("click", (event) => app.openLeftDrawer(event.detail === 0));

@@ -25,15 +25,21 @@ function createSession(w, state) {
   };
 }
 
-async function setupPopup(t, settings = {}, content = null) {
+function loadPopup(window) {
+  for (const script of window.document.querySelectorAll("script[src]")) {
+    window.eval(fs.readFileSync(path.join(root, script.getAttribute("src")), "utf8"));
+  }
+}
+
+async function setupPopup(t, settings = {}, content = null, uiLanguage = "tr-TR") {
   const dom = new JSDOM(fs.readFileSync(path.join(root, "popup.html"), "utf8"), { runScripts: "outside-only" });
   t.after(() => dom.window.close());
   const state = content?.state ?? {
-    settings: { enabled: true, leftRecommendations: false, ...settings }, changes: [], messages: []
+    settings: { enabled: true, leftRecommendations: false, ...settings }, uiLanguage, changes: [], messages: []
   };
   configurePopup(dom.window, state, content);
   const session = createSession(dom.window, state);
-  dom.window.eval(fs.readFileSync(path.join(root, "popup.js"), "utf8"));
+  loadPopup(dom.window);
   await session.flush();
   return session;
 }

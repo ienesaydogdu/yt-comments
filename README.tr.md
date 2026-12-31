@@ -24,6 +24,7 @@ böylece video izlerken yorumları okuyabilirsin.
 | İsteğe bağlı sol panel | İmleci sol kenarda **0,3 saniye** tutarak önerileri aç. |
 | Ortak öneri listesi | Yeni öneriler ve orijinal listedeki değişiklikler iki görünüme de yansır. |
 | Video bilgileri | YouTube'un sağladığı kanal, izlenme sayısı, yayın zamanı, süre ve rozetler gösterilir. |
+| Türkçe ve İngilizce | Tarayıcı dilini otomatik izle veya menüden bir dil seç. |
 | Yerel tercihler | Panel ayarları cihazda saklanır. Eklenti hesabı veya API anahtarı gerekmez. |
 
 Yorumların sıralama ve yanıt kontrolleri YouTube'un kendi kontrolleridir.
@@ -63,11 +64,13 @@ Resmî kurulum açıklamaları: [Chrome](https://developer.chrome.com/docs/exten
 
 ## Kullanım
 
-Tarayıcının araç çubuğundaki eklenti simgesini açarak iki ayarı değiştirebilirsin.
-Eklenti arayüzü Türkçedir.
+Tarayıcının araç çubuğundaki eklenti simgesini açarak ayarları değiştirebilirsin.
+Otomatik dil, Türkçe tarayıcılarda Türkçe; diğer tarayıcı dillerinde İngilizce kullanır.
+**Türkçe** veya **English** seçerek değiştirebilirsin. Seçimin kaydedilir ve açık panellere yansır.
 
 | Ayar | Varsayılan | Davranış |
 | --- | --- | --- |
+| **Dil** | Otomatik | Tarayıcı dilini kullanır veya Türkçe ve İngilizce seçmene izin verir. |
 | **Yorumları sağa taşı** | Açık | Yorumları videonun yanına yerleştirir. Kapatınca YouTube'un düzenine döner. |
 | **Soldan açılan öneriler** | Kapalı | Ek sol öneri panelini etkinleştirir. |
 

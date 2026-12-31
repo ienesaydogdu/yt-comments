@@ -28,10 +28,10 @@
 
   function updateItem(drawer, view, item) {
     view.data = item;
-    const signature = JSON.stringify(item);
+    const signature = JSON.stringify([globalThis["yt-comments-i18n"].language, item]);
     if (view.signature === signature) return;
     view.link.href = item.href;
-    view.link.title = item.title || "Video bilgileri yükleniyor…";
+    view.link.title = item.title || app.t("loadingVideo");
     view.title.textContent = view.link.title;
     view.channel.textContent = item.channel;
     view.channel.hidden = !item.channel;

@@ -19,6 +19,7 @@
     if (area !== "local") return;
     if (changes.enabled) app.enabled = changes.enabled.newValue !== false;
     if (changes.leftRecommendations) app.leftRecommendations = changes.leftRecommendations.newValue === true;
+    if (changes.language) app.setLanguage(changes.language.newValue);
     app.schedule();
   }
 
@@ -34,6 +35,7 @@
   function loadSettings(settings) {
     app.enabled = settings.enabled !== false;
     app.leftRecommendations = settings.leftRecommendations === true;
+    app.setLanguage(settings.language);
   }
 
   function finishStartup() {
@@ -57,7 +59,7 @@
     chrome.storage.onChanged.addListener(updateSettings);
     chrome.runtime.onMessage.addListener(respondStatus);
     app.observe();
-    chrome.storage.local.get({ enabled: true, leftRecommendations: false })
+    chrome.storage.local.get({ enabled: true, leftRecommendations: false, language: "auto" })
       .then(loadSettings).catch(() => {}).finally(finishStartup);
   };
 }
