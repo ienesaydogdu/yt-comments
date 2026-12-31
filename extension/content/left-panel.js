@@ -54,6 +54,7 @@
   }
 
   app.leftDrawerAvailable = function leftDrawerAvailable() {
+    if (!app.ensureContext()) return false;
     const drawer = app.leftDrawer;
     return drawer && app.placement && app.enabled && app.leftRecommendations && !app.navigating
       && !document.hidden && app.wideScreen.matches && !document.fullscreenElement

@@ -39,27 +39,46 @@
   }
 
   function finishStartup() {
+    if (!app.ensureContext()) return;
     app.ready = true;
     app.schedule();
   }
 
   function listenToPage() {
-    document.addEventListener("yt-navigate-start", navigateStart);
-    document.addEventListener("yt-navigate-finish", navigateFinish);
-    document.addEventListener("yt-page-data-updated", app.schedule);
-    document.addEventListener("fullscreenchange", app.schedule);
-    window.addEventListener("popstate", app.schedule);
-    window.addEventListener("resize", app.schedule, { passive: true });
-    app.wideScreen.addEventListener("change", app.schedule);
+    app.listen(document, "yt-navigate-start", navigateStart);
+    app.listen(document, "yt-navigate-finish", navigateFinish);
+    app.listen(document, "yt-page-data-updated", app.schedule);
+    app.listen(document, "fullscreenchange", app.schedule);
+    app.listen(window, "popstate", app.schedule);
+    app.listen(window, "resize", app.schedule, { passive: true });
+    app.listen(app.wideScreen, "change", app.schedule);
+  }
+
+  async function readSettings() {
+    let settings;
+    try {
+      settings = await chrome.storage.local.get({ enabled: true, leftRecommendations: false, language: "auto" });
+    } catch {
+      finishStartup();
+      return;
+    }
+    if (!app.ensureContext()) return;
+    loadSettings(settings);
+    finishStartup();
   }
 
   app.start = function start() {
+    if (!app.ensureContext()) return;
     listenToPage();
     app.listenToLeftDrawer();
-    chrome.storage.onChanged.addListener(updateSettings);
-    chrome.runtime.onMessage.addListener(respondStatus);
+    try {
+      app.listenChrome(chrome.storage.onChanged, updateSettings);
+      app.listenChrome(chrome.runtime.onMessage, respondStatus);
+    } catch (error) {
+      if (app.ensureContext()) throw error;
+      return;
+    }
     app.observe();
-    chrome.storage.local.get({ enabled: true, leftRecommendations: false, language: "auto" })
-      .then(loadSettings).catch(() => {}).finally(finishStartup);
+    readSettings();
   };
 }

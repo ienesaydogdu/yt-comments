@@ -31,13 +31,14 @@ function loadPopup(window) {
   }
 }
 
-async function setupPopup(t, settings = {}, content = null, uiLanguage = "tr-TR") {
+async function setupPopup(t, settings = {}, content = null, uiLanguage = "tr-TR", configure = () => {}) {
   const dom = new JSDOM(fs.readFileSync(path.join(root, "popup.html"), "utf8"), { runScripts: "outside-only" });
   t.after(() => dom.window.close());
   const state = content?.state ?? {
     settings: { enabled: true, leftRecommendations: false, ...settings }, uiLanguage, changes: [], messages: []
   };
   configurePopup(dom.window, state, content);
+  configure(dom.window, state);
   const session = createSession(dom.window, state);
   loadPopup(dom.window);
   await session.flush();

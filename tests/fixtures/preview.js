@@ -15,9 +15,10 @@ async function writeSettings(values) {
 window.chrome = {
   storage: {
     local: { get: async () => ({ ...settings }), set: writeSettings },
-    onChanged: { addListener: (listener) => listeners.push(listener) }
+    onChanged: { addListener: (listener) => listeners.push(listener),
+      removeListener: (listener) => { const index = listeners.indexOf(listener); if (index >= 0) listeners.splice(index, 1); } }
   },
-  runtime: { onMessage: { addListener() {} } }
+  runtime: { id: "yt-comments-preview", onMessage: { addListener() {}, removeListener() {} } }
 };
 
 function addCard(index) {

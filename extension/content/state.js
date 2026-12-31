@@ -4,6 +4,7 @@ globalThis["yt-comments"] = {
   enabled: true,
   leftRecommendations: false,
   ready: false,
+  stopped: false,
   navigating: false,
   placement: null,
   timer: null,

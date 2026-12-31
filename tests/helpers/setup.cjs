@@ -8,10 +8,7 @@ const markup = fs.readFileSync(path.join(__dirname, "../fixtures/watch.html"), "
 
 function closeWindow(window) {
   const app = window["yt-comments"];
-  app?.observer.disconnect();
-  app?.resizeObserver.disconnect();
-  app?.destroyLeftDrawer();
-  if (app?.timer !== null) window.clearTimeout(app?.timer);
+  app?.stop();
   window.close();
 }
 
@@ -69,6 +66,7 @@ async function setup(t, options = {}) {
   const state = createState(options);
   configureEnvironment(w, state);
   w.chrome = createChrome(state);
+  options.configureChrome?.(w, state);
   const session = createSession(w, state);
   loadExtension(w);
   await session.flush();

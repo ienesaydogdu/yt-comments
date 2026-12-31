@@ -2,12 +2,20 @@
 
 {
   const messages = globalThis["yt-comments-locales"];
+  const browser = browserLanguage();
   let preference = "auto";
   let language;
 
+  function browserLanguage() {
+    try {
+      return globalThis.chrome?.i18n?.getUILanguage?.() || navigator.language || "en";
+    } catch {
+      return navigator.language || "en";
+    }
+  }
+
   function setLanguage(value) {
     preference = value === "tr" || value === "en" ? value : "auto";
-    const browser = globalThis.chrome?.i18n?.getUILanguage?.() || navigator.language || "en";
     language = preference === "auto" ? (/^tr(?:[-_]|$)/i.test(browser) ? "tr" : "en") : preference;
   }
 

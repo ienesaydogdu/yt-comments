@@ -15,7 +15,7 @@
     "matches": ["https://www.youtube.com/*"],
     "js": [
       "locales/messages.js", "locales/i18n.js",
-      "content/state.js", "content/dom.js", "content/localization.js", "content/recommendations.js",
+      "content/state.js", "content/lifecycle.js", "content/dom.js", "content/localization.js", "content/recommendations.js",
       "content/panels.js", "content/left-details.js", "content/left-data.js", "content/left-list.js", "content/left-fetch.js",
       "content/left-continuation.js",
       "content/left-load.js", "content/left-panel.js", "content/left-events.js",

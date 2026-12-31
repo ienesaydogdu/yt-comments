@@ -4,15 +4,15 @@
   const app = globalThis["yt-comments"];
 
   app.schedule = function schedule() {
-    if (app.timer !== null) return;
+    if (!app.ensureContext() || app.timer !== null) return;
     app.timer = window.setTimeout(() => {
       app.timer = null;
-      reconcile();
+      if (app.ensureContext()) reconcile();
     }, 100);
   };
 
   app.observe = function observe() {
-    app.observer.observe(document.documentElement, app.observerOptions);
+    if (app.ensureContext()) app.observer.observe(document.documentElement, app.observerOptions);
   };
 
   function eligible(watch) {

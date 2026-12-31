@@ -95,5 +95,5 @@
     drawer.continuation = { pending: false, failed: false, exhausted: false, id: null, before: null };
   };
 
-  document.addEventListener("yt-comments:native-response", responseReceived);
+  app.listen(document, "yt-comments:native-response", responseReceived);
 }

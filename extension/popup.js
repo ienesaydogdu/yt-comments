@@ -119,9 +119,16 @@ function languageChanged() {
   saveSetting({ language: languageSelect.value }, renderLanguage, languageSaveFailed);
 }
 
+async function readSettings() {
+  try {
+    loadSettings(await chrome.storage.local.get({ enabled: true, leftRecommendations: false, language: "auto" }));
+  } catch {
+    loadFailed();
+  }
+}
+
 renderLanguage();
 toggle.addEventListener("change", toggleChanged);
 leftToggle.addEventListener("change", leftChanged);
 languageSelect.addEventListener("change", languageChanged);
-chrome.storage.local.get({ enabled: true, leftRecommendations: false, language: "auto" })
-  .then(loadSettings).catch(loadFailed);
+readSettings();

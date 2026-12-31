@@ -10,7 +10,26 @@ function writeSettings(state, values) {
     changes[key] = { oldValue: state.settings[key], newValue };
     state.settings[key] = newValue;
   }
-  state.changes.forEach((listener) => listener(changes, "local"));
+  [...state.changes].forEach((listener) => listener(changes, "local"));
+}
+
+function createEvent(listeners) {
+  return { addListener: (listener) => listeners.push(listener),
+    removeListener: (listener) => {
+      const index = listeners.indexOf(listener);
+      if (index !== -1) listeners.splice(index, 1);
+    }
+  };
+}
+
+function runtime(state) {
+  return {
+    get id() {
+      if (state.contextInvalidated === "throw") throw new Error("Extension context invalidated.");
+      return state.contextInvalidated ? undefined : "yt-comments-test";
+    },
+    onMessage: createEvent(state.messages)
+  };
 }
 
 function createChrome(state) {
@@ -21,9 +40,9 @@ function createChrome(state) {
         get: async () => readSettings(state),
         set: async (values) => writeSettings(state, values)
       },
-      onChanged: { addListener: (listener) => state.changes.push(listener) }
+      onChanged: createEvent(state.changes)
     },
-    runtime: { onMessage: { addListener: (listener) => state.messages.push(listener) } }
+    runtime: runtime(state)
   };
 }
 

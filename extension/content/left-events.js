@@ -59,11 +59,11 @@
   }
 
   app.listenToLeftDrawer = function listenToLeftDrawer() {
-    document.addEventListener("mousemove", mouseMoved, { passive: true });
-    document.addEventListener("mouseleave", app.cancelLeftDwell);
-    document.addEventListener("visibilitychange", visibilityChanged);
-    document.addEventListener("pointerdown", outsideClicked);
-    document.addEventListener("keydown", keyPressed);
-    window.addEventListener("blur", app.cancelLeftDwell);
+    app.listen(document, "mousemove", mouseMoved, { passive: true });
+    app.listen(document, "mouseleave", app.cancelLeftDwell);
+    app.listen(document, "visibilitychange", visibilityChanged);
+    app.listen(document, "pointerdown", outsideClicked);
+    app.listen(document, "keydown", keyPressed);
+    app.listen(window, "blur", app.cancelLeftDwell);
   };
 }
